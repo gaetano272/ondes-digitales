@@ -1,0 +1,4 @@
+# Configuration privée générée sur le serveur (mots de passe, clés)
+_prive/config.php
+_prive/logs/
+_prive/sauvegardes/

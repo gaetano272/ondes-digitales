@@ -110,18 +110,20 @@
     }catch {connected=false;}
     submit.textContent=connected?'Envoyer ma demande':'Préparer mon email';
     document.querySelector('#email-contact-request').hidden=!connected;
-    document.querySelector('#contact-mode').textContent=connected?'Votre demande sera transmise par le serveur. Une confirmation apparaîtra après son acceptation par la messagerie.':'L’envoi direct est indisponible. Préparez votre email, puis envoyez-le depuis votre messagerie, ou copiez votre demande.';
+    document.querySelector('#contact-mode').textContent=connected?'Votre demande est enregistrée directement : une référence s’affiche dès sa réception.':'L’envoi direct est indisponible. Préparez votre email, puis envoyez-le depuis votre messagerie, ou copiez votre demande.';
   }
   connect();
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(busy||!form.reportValidity())return;
     save();if(!connected){email();return;}
-    busy=true;submit.disabled=true;form.setAttribute('aria-busy','true');status.textContent='Transmission en cours…';
+    busy=true;submit.disabled=true;form.setAttribute('aria-busy','true');status.classList.remove('is-success');status.textContent='Transmission en cours…';
     try {
       const response=await fetch('api/contact.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':token},body:JSON.stringify(payload()),signal:AbortSignal.timeout(15000)});
       const result=await response.json();
       if(!response.ok||result.ok!==true)throw new Error(response.status===422?'Vérifiez les champs de votre demande.':response.status===429?'Trop de tentatives. Réessayez plus tard ou utilisez votre messagerie.':'La transmission n’a pas été confirmée. Votre saisie est conservée ; vous pouvez utiliser votre messagerie ou copier la demande.');
-      status.textContent='Votre demande a été acceptée par le serveur pour transmission. Merci, je reviendrai vers vous pour préciser la suite.';
+      const ref=typeof result.ref==='string'&&/^OD-\d{4}-\d{4,}$/.test(result.ref)?result.ref:'';
+      status.textContent=`Votre demande est bien enregistrée${ref?` sous la référence ${ref}`:''}. ${result.ack===true?'Un email de confirmation vient de vous être envoyé. ':''}Je reviens vers vous pour préciser la suite : rien n’est dû tant que vous n’avez pas accepté de devis.`;
+      status.classList.add('is-success');form.reset();sync();
       P.remove('ondeContact');P.remove('gaetanOrder');P.remove('ondeSimulator');
     }catch(error){status.textContent=error.name==='TimeoutError'?'Le serveur n’a pas confirmé la transmission à temps. Votre saisie est conservée ; vérifiez avant de renouveler l’envoi.':error instanceof SyntaxError?'La réponse du serveur ne permet pas de confirmer l’envoi. Votre saisie est conservée ; utilisez la messagerie ou copiez la demande.':error.message==='Failed to fetch'?'Connexion interrompue. Votre saisie est conservée ; utilisez la messagerie ou copiez la demande.':error.message;}
     finally{busy=false;submit.disabled=false;form.removeAttribute('aria-busy');}
