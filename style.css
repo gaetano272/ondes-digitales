@@ -14558,3 +14558,62 @@ main{
   background:linear-gradient(145deg,var(--navy-700),var(--navy-900));
   box-shadow:0 8px 18px rgba(17,28,51,.2);
 }
+
+/* =============================================================================
+   TOUCHE ROSE — troisième couleur d'accent (suggestion cliente)
+   -----------------------------------------------------------------------------
+   Le rose poudré relie le violet et le doré. Il reste ponctuel : étiquettes
+   du haut de page, carte centrale « Être visible », étapes paires de la
+   méthode, fin du dégradé des titres.
+   ============================================================================= */
+:root{
+  --rose-700:#a8466c;   /* texte rose lisible sur fond clair */
+  --rose-500:#d4789a;
+  --rose-300:#efbccd;
+  --rose-50:#fdf2f6;
+}
+
+/* Titre principal : violet → rose → doré */
+:root body .v3-hero-copy h1 span{
+  background:linear-gradient(110deg,#4c10b5 5%,#8d42f4 40%,#d4789a 72%,#c9a227 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+
+/* Étiquettes du haut de l'accueil */
+:root body .v3-hero-tags span{
+  color:var(--rose-700);
+  background:var(--rose-50);
+  border-color:var(--rose-300);
+}
+
+/* Cartes services : doré / rose / bleu nuit */
+:root body .v3-service-card:nth-child(2){ background:var(--rose-300); }
+:root body .v3-service-card:nth-child(2) h3:before{ color:var(--rose-700); }
+:root body .v3-service-card:nth-child(2) .v3-service-icon{
+  color:#fff;
+  background:linear-gradient(145deg,var(--rose-500),var(--rose-700));
+  box-shadow:0 10px 22px rgba(168,70,108,.28),inset 0 1px 0 rgba(255,255,255,.25);
+}
+:root body .v3-service-card:nth-child(3){ background:rgba(31,53,97,.35); }
+:root body .v3-service-card:nth-child(3) h3:before{ color:var(--navy-700); }
+
+/* Méthode : étapes paires en rose */
+.home-v3 .v3-method-section .v3-method-grid article:nth-child(even) i{
+  color:var(--rose-700);
+  background:var(--rose-50);
+  border-color:var(--rose-300);
+  box-shadow:0 12px 26px rgba(168,70,108,.1);
+}
+.home-v3 .v3-method-section .v3-method-grid article:nth-child(even)>span{ color:var(--rose-700); }
+
+/* Cartes projets : 2e étiquette de chaque carte en rose */
+:root body .v7-project-tags span:nth-child(2){ color:var(--rose-700); background:var(--rose-50); }
+
+/* Services : offre Site Essentiel (2e) avec numéro rose */
+:root body .services-pro-offer:nth-child(2) .services-pro-number{ color:var(--rose-700); }
+:root body .services-pro-offer:nth-child(2) .services-pro-icon{
+  color:#fff;
+  background:linear-gradient(145deg,var(--rose-500),var(--rose-700));
+  box-shadow:0 10px 22px rgba(168,70,108,.26);
+}
