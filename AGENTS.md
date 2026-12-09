@@ -16,7 +16,7 @@ Ne pas réécrire le site sans nécessité. Préférer des corrections minimales
 - Marque : Onde Digital
 - Fondateur : Gaetan Legar
 - Email actuellement utilisé par le site : contact@ondedigital.com
-- Projets clients réels : HYDREAUPRO et Eva Coaching & Sport Santé
+- Projets clients réels : HYDREAUPRO, Eva Coaching & Sport Santé et Amandine MBeauty
 - Les autres projets affichés comme modèles/démonstrateurs ne doivent jamais être présentés comme clients.
 - Les prix de maintenance attendus sont : 69 €, 149 €, 249 € / mois.
 - Repères commerciaux principaux :
@@ -69,6 +69,7 @@ Puis contrôler au minimum :
 - aucune image cassée ;
 - HYDREAUPRO affiche des visuels HYDREAUPRO ;
 - Eva affiche des visuels Eva ;
+- Amandine MBeauty affiche des visuels Amandine MBeauty ;
 - Luxury Location affiche des visuels automobile ;
 - AquaTherm affiche des visuels artisan/plomberie ;
 - Valmont affiche des visuels cabinet/avocat ;
