@@ -1,6 +1,12 @@
 {
   "domain": "ondesdigitales.com",
   "username": "u447415015",
-  "type": "static",
-  "note": "Ne JAMAIS déployer par archive : public_html contient aussi les sites de démonstration (peinture, boulangerie, valmont, aquatherm, restaurant, boucherie, kine-osteo, bricolage, luxury-location). Envoyer uniquement les fichiers modifiés."
+  "type": "static + php",
+  "note": "Ne JAMAIS déployer par archive : public_html contient aussi les sites de démonstration (peinture, boulangerie, valmont, aquatherm, restaurant, boucherie, kine-osteo, bricolage, luxury-location). Envoyer uniquement les fichiers modifiés.",
+  "ne_jamais_ecraser": [
+    "_prive/config.php (identifiants de la base et clé de chiffrement, créés sur le serveur, absents de GitHub)",
+    "_prive/sauvegardes/ et _prive/logs/",
+    "assets/modeles/*/up-*.webp (images envoyées depuis l'espace admin)"
+  ],
+  "apres_deploiement": "modeles.html et sitemap.xml sont régénérés par l'espace admin. Si l'un d'eux est renvoyé depuis GitHub, ouvrir /admin/?p=modeles et cliquer « Republier la page » pour réintégrer les modèles ajoutés depuis l'admin."
 }

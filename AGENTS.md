@@ -148,3 +148,13 @@ Avant de modifier quoi que ce soit, fournir :
 - non prêt.
 
 Si des corrections sont demandées, les appliquer ensuite une par une et relancer les vérifications.
+
+## Base de données, espace admin et paiement
+
+- Code serveur : `_prive/lib/` (bibliothèques, PHPMailer), `admin/` (espace admin), `api/contact.php`, `api/stripe-webhook.php`, `paiement.php`.
+- `_prive/` est refusé au navigateur par `.htaccess` (vérifier une réponse 403 après chaque déploiement).
+- `_prive/config.php` (base MySQL, clé de chiffrement, code d'installation) n'est jamais versionné ni écrasé. Les mots de passe SMTP et les clés Stripe se saisissent dans l'admin et sont stockés chiffrés en base.
+- Les demandes de contact sont enregistrées en base avant toute notification ; la confirmation affichée porte la référence réelle (OD-AAAA-NNNN).
+- `modeles.html` : le contenu entre les repères `<!-- OD:MODELES:outils|univers:DEBUT/FIN -->` et la liste JSON-LD `#catalogue` sont générés depuis la base par l'admin. Modifier le reste de la page normalement ; après un déploiement de `modeles.html`, republier depuis l'admin.
+- Les montants payés sont fixés côté serveur (table `od_payments`) : ne jamais accepter un montant venant du navigateur.
+- Tests locaux : MariaDB + `php -S`, configuration de test passée par la variable `ONDE_CONFIG` (`cookie_secure => false`, `mail_log_only => true`, `stripe_api_base` vers un faux Stripe).
