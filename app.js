@@ -70,7 +70,23 @@ $$("[data-project-carousel]").forEach(carousel => {
   let touchStartX = 0;
   let swipeHandled = false;
 
+  // Les images cachées du carrousel ne sont chargées qu'à la première
+  // interaction (survol, toucher, clavier) : la page s'affiche plus vite.
+  const loadDeferredSlides = () => {
+    slides.forEach(slide => {
+      if (slide.dataset.src) {
+        slide.src = slide.dataset.src;
+        slide.removeAttribute("data-src");
+      }
+    });
+  };
+
+  ["pointerenter", "touchstart", "focusin"].forEach(type => {
+    carousel.addEventListener(type, loadDeferredSlides, { once: true, passive: true });
+  });
+
   const showSlide = index => {
+    if (index !== 0) loadDeferredSlides();
     currentSlide = (index + slides.length) % slides.length;
 
     slides.forEach((slide, slideIndex) => {
