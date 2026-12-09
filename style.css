@@ -14459,3 +14459,102 @@ main{
   :root body.home-v3 .v3-proof-strip article:after,
   :root body.home-v3 .v3-proof-strip article:before{ display:none; }
 }
+
+/* =============================================================================
+   PALETTE ÉQUILIBRÉE — AUTRES PAGES
+   (Réalisations, Modèles, Maintenance, À propos, Contact, Simulateur)
+   ============================================================================= */
+/* En-têtes de page : lavande → ivoire, touche dorée */
+:root body section[class*="-hero"]:not(.v3-hero):not(.services-pro-hero),
+:root body section.page-hero{
+  background:
+    radial-gradient(circle at 82% 12%,rgba(109,40,217,.09),transparent 31%),
+    radial-gradient(circle at 6% 94%,rgba(201,162,39,.09),transparent 23%),
+    linear-gradient(180deg,#fff 0%,var(--ivory) 100%);
+}
+
+/* Petits libellés et numéros → doré */
+:root body [class*="-kicker"]:not([class*="-kicker-light"]),
+:root body [class*="-plan-index"],
+:root body .models-pro-section-index,
+:root body .summary-kicker{ color:var(--gold-700); }
+:root body [class*="-kicker-light"]{ color:var(--gold-300); }
+
+/* Encadrés d'appel à l'action et de zone → ivoire, liseré doré */
+:root body [class*="-cta-box"]:not(.services-pro-cta-box),
+:root body [class*="-area-box"]{
+  border-color:var(--gold-100);
+  background:radial-gradient(circle at 88% 0%,rgba(201,162,39,.10),transparent 27%),
+             linear-gradient(135deg,#fff 0%,var(--ivory) 100%);
+}
+
+/* Liens secondaires de cartes → bleu nuit */
+:root body .realisations-v30-case-link,
+:root body .models-pro-link,
+:root body .models-pro-choice{ color:var(--navy-700); }
+
+/* Miniatures actives (Modèles, Réalisations) → contour doré */
+:root body .models-pro-thumb.is-active,
+:root body .realisations-v30-gallery button.is-active{
+  border-color:var(--gold-500);
+  box-shadow:0 0 0 2px rgba(201,162,39,.25);
+}
+
+/* Maintenance : badge « populaire » doré */
+:root body .maintenance-v29-popular{
+  color:var(--navy-900);
+  background:linear-gradient(135deg,var(--gold-300),var(--gold-500));
+}
+
+/* Simulateur : pastilles d'icônes bleu nuit, prix en bleu nuit */
+:root body.simulator-page .sim-v27-choice i{
+  color:var(--gold-300);
+  background:linear-gradient(145deg,var(--navy-700),var(--navy-900));
+  box-shadow:0 10px 22px rgba(17,28,51,.22);
+}
+:root body .sim-v27-choice-price{ color:var(--navy-700); }
+
+/* Réalisations : étiquettes, intertitres, fonds de galerie */
+:root body .realisations-v30-case-meta span:first-child{
+  color:var(--gold-700);
+  background:var(--gold-50);
+}
+:root body .realisations-v30-case-meta span:nth-child(2){
+  color:var(--navy-700);
+  background:var(--navy-50);
+}
+:root body .realisations-v30-case-block > span{ color:var(--gold-700); }
+:root body .realisations-v30-gallery{
+  background:radial-gradient(circle at 12% 10%,rgba(201,162,39,.10),transparent 33%),
+             linear-gradient(145deg,var(--ivory) 0%,#f2f4f8 100%);
+}
+:root body .realisations-v30-growing-box{
+  border-color:var(--gold-100);
+  background:radial-gradient(circle at 88% 0%,rgba(201,162,39,.10),transparent 27%),
+             linear-gradient(135deg,#fff 0%,var(--ivory) 100%);
+}
+
+/* Sections sombres violettes → bleu nuit (Maintenance, À propos, Contact, Simulateur) */
+:root body .maintenance-v29-scope,
+:root body .about-v33-expertise,
+:root body .contact-v34-brief{
+  background:
+    radial-gradient(circle at 9% 8%,rgba(201,162,39,.16),transparent 31%),
+    radial-gradient(circle at 92% 88%,rgba(109,40,217,.14),transparent 27%),
+    var(--navy-900);
+}
+:root body .contact-v34-info,
+:root body .about-v33-profile-visual,
+:root body.simulator-page .live-summary{
+  background:
+    radial-gradient(circle at 90% 6%,rgba(201,162,39,.18),transparent 32%),
+    linear-gradient(160deg,var(--navy-700) 0%,var(--navy-900) 70%);
+}
+
+/* Simulateur : pastilles d'icônes des choix */
+:root body.simulator-page .sim-choice-grid i,
+:root body.simulator-page .sim-choice-grid label:has(input:checked) i{
+  color:var(--gold-300);
+  background:linear-gradient(145deg,var(--navy-700),var(--navy-900));
+  box-shadow:0 8px 18px rgba(17,28,51,.2);
+}
