@@ -1,0 +1,16 @@
+CONTROLE ASSETS — ONDE DIGITAL
+==============================
+
+Correction V3 : associations projet/image vérifiées.
+
+HYDREAUPRO : fichiers source exacts 01 / 02 / 03
+EVA SPORT SANTE : fichiers source exacts 01 / 02 / 03
+VALMONT AVOCATS : fichiers source exacts 01 / 02 / 03
+LUXURY LOCATION V3 : accueil / véhicules / présentation vérifiés
+AQUATHERM : conservé
+AIR TRAVEL : conservé
+
+Chemins image référencés par les pages : 30
+Chemins manquants : 0
+
+Aucun fichier image référencé ne manque.

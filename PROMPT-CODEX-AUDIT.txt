@@ -1,0 +1,36 @@
+AUDIT COMPLET ONDE DIGITAL
+
+Lis AGENTS.md avant toute action.
+
+Je veux une recette complète du site avant mise en production.
+
+1. Exécute :
+   node tools/audit-site.mjs
+
+2. Analyse toutes les pages HTML, le CSS, les scripts JavaScript et le dossier assets.
+
+3. Vérifie spécialement :
+   - liens cassés ;
+   - images cassées ou attribuées au mauvais projet ;
+   - Plateforme Restauration : aucune image de voiture ;
+   - alignements et débordements ;
+   - simulateur : 7 étapes, `05 SEO & options` lisible ;
+   - tarifs ;
+   - formulaire Contact ;
+   - cohérence project.js / simulator.js / request.js / backend PHP ;
+   - domaine `ondesdigitales.com` ;
+   - SEO / canonical / sitemap / robots ;
+   - responsive.
+
+4. Si tu peux utiliser un navigateur, compare avec :
+   https://ondesdigitales.com/preview/
+
+5. NE MODIFIE RIEN pour cette première passe.
+
+Retour attendu :
+- BLOQUANTS
+- À CORRIGER
+- VALIDÉ
+- VERDICT : prêt / prêt après corrections / non prêt
+
+Pour chaque problème, donne le fichier, la cause précise et la correction minimale recommandée.

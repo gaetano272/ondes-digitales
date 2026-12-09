@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Récapitulatif de votre projet | Onde Digital</title>
+  <meta name="description" content="Vérifiez le récapitulatif de votre estimation Onde Digital avant de transmettre votre demande et de recevoir un devis personnalisé.">
+  <meta name="author" content="Gaetan Legar">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#6d28d9">
+  <link as="font" crossorigin="" href="assets/fonts/manrope-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link rel="stylesheet" href="style.css?v=20261204b">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://ondesdigitales.com/commande.html">
+<meta property="og:title" content="Récapitulatif de votre projet | Onde Digital"><meta property="og:description" content="Vérifiez votre estimation et transmettez votre projet à Onde Digital pour cadrage et devis."><meta property="og:type" content="website"><meta property="og:url" content="https://ondesdigitales.com/commande.html"><meta property="og:image" content="https://ondesdigitales.com/assets/og-onde-digital.jpg"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="checkout-page">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+  
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Onde Digital — Accueil">
+      <img class="brand-logo brand-logo-header" src="assets/logo-onde-digital-horizontal.png" alt="Onde Digital" width="520" height="130">
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="main-navigation" class="main-nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="services.html">Services</a>
+<a href="modeles.html">Modèles</a>
+<a href="realisations.html">Réalisations</a>
+<a href="maintenance.html">Maintenance</a>
+<a href="a-propos.html">À propos</a>
+<a href="contact.html">Contact</a>
+<a class="nav-cta" href="simulateur.html">Estimer mon projet</a>
+</nav>
+  </div>
+</header>
+
+  <main id="contenu" tabindex="-1">
+    
+<section class="page-hero compact-hero">
+  <div class="container">
+    <span class="eyebrow">Votre estimation</span>
+    <h1>Vérifiez votre projet avant de demander votre devis.</h1>
+    <p>Cette page reprend les choix enregistrés dans le simulateur. Elle ne constitue ni une commande, ni un devis définitif, et aucun paiement en ligne n’est réalisé ici.</p>
+  </div>
+</section>
+
+<section class="checkout-section">
+  <div class="container checkout-layout">
+    <div class="checkout-main">
+      <div class="checkout-card">
+        <span class="eyebrow">Informations</span>
+        <h2>Contexte de votre projet</h2>
+        <div id="order-client" class="order-client empty-state">Aucune simulation enregistrée.</div>
+      </div>
+
+      <div class="checkout-card">
+        <span class="eyebrow">Prochaine étape</span>
+        <h2>Transmettre votre demande pour cadrage</h2>
+        <div class="legal-checks">
+          <p>Vérifiez le récapitulatif, puis transmettez votre demande. Je pourrai confirmer le besoin, le périmètre, les délais et le prix définitif dans un devis personnalisé.</p>
+          <p>Aucun acompte n’est demandé depuis cette page. Un éventuel acompte intervient uniquement après validation du devis et des conditions applicables au projet.</p>
+        </div>
+        <a class="button button-secondary" href="simulateur.html?reprendre=1">Modifier mon estimation</a>
+        <a class="button button-primary" id="finalize-order" href="contact.html?source=commande#formulaire">Présenter mon projet pour devis</a>
+        <p class="checkout-note">Le récapitulatif et vos coordonnées seront repris dans le formulaire de contact. Aucun paiement, abonnement ou engagement automatique n’est déclenché sur cette page.</p>
+      </div>
+    <button class="button button-secondary" type="button" id="clear-order">Effacer cette estimation</button></div>
+
+    <aside class="checkout-summary">
+      <span>Récapitulatif du projet</span>
+      <h2 id="order-project">Projet non renseigné</h2>
+      <div id="order-lines" class="order-lines"></div>
+      <div class="order-total"><span>Fourchette indicative</span><strong id="order-range">Aucune estimation</strong></div>
+      <div class="order-deposit"><span>Acompte indicatif si prévu au devis : 40 % de la borne haute</span><strong id="order-deposit">À définir</strong></div>
+      <div id="order-maintenance" class="order-maintenance" hidden><span>Maintenance</span><strong></strong></div>
+    </aside>
+  </div>
+</section>
+
+  </main>
+  
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-intro">
+      <a class="brand footer-brand" href="index.html" aria-label="Onde Digital — Accueil"><img class="brand-logo brand-logo-footer" src="assets/logo-onde-digital-horizontal-blanc.png" alt="Onde Digital" width="520" height="130" loading="lazy"></a>
+      <p>Des sites qui amènent des clients, une présence visible sur Google et un suivi dans la durée. Pour indépendants, TPE et PME, à Vernon et à distance.</p>
+    </div>
+    <div class="footer-column"><strong>Votre site</strong><a href="services.html">Services</a><a href="modeles.html">Modèles de démonstration</a><a href="simulateur.html">Estimer mon projet</a><a href="maintenance.html">Maintenance</a></div>
+    <div class="footer-column"><strong>Onde Digital</strong><a href="realisations.html">Réalisations</a><a href="a-propos.html">À propos</a><a href="contact.html#formulaire">Présenter mon projet</a><a href="commande.html">Mon récapitulatif</a></div>
+    <div class="footer-column"><strong>Informations</strong><a href="mentions-legales.html">Mentions légales</a><a href="politique-confidentialite.html">Confidentialité</a><a href="cgv.html">CGV</a><a href="mailto:contact@ondesdigitales.com">contact@ondesdigitales.com</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span data-current-year></span> Onde Digital — Gaetan Legar EI</span><span>Basé à Vernon · Projets en France et à distance</span></div>
+</footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="project.js"></script>
+<script src="app.js"></script>
+<script src="request.js"></script>
+</body>
+</html>
