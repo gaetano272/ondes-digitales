@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /_prive/
+Disallow: /paiement.php
 
 Sitemap: https://ondesdigitales.com/sitemap.xml

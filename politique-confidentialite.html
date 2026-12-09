@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#6d28d9">
 
   <link as="font" crossorigin="" href="assets/fonts/manrope-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
-<link rel="stylesheet" href="style.css?v=20261209b">
+<link rel="stylesheet" href="style.css?v=20261209c">
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -125,6 +125,10 @@
                 <dt>Données techniques</dt>
                 <dd>Adresse IP, navigateur et journaux nécessaires au fonctionnement et à la sécurité.</dd>
               </div>
+              <div>
+                <dt>Paiement</dt>
+                <dd>Objet, montant, date et statut d’un paiement en ligne. Les coordonnées bancaires sont saisies directement chez Stripe : le site ne les reçoit ni ne les conserve.</dd>
+              </div>
             </dl>
             <p>
               Évitez de transmettre dans les champs libres des données sensibles
@@ -136,7 +140,7 @@
             <span class="legal-v35-number">03</span>
             <h2>Formulaire, simulateur et récapitulatif</h2>
             <p>
-              Le simulateur et le récapitulatif permettent de préparer une demande avant son envoi via le formulaire de contact. Lorsque l’envoi direct est disponible, les coordonnées, les informations sur le projet, le récapitulatif et le message sont transmis au traitement PHP du site puis à la messagerie d’Onde Digital. Une confirmation s’affiche après acceptation par le serveur de messagerie ; elle ne garantit pas à elle seule la remise effective dans la boîte de réception.
+              Le simulateur et le récapitulatif permettent de préparer une demande avant son envoi via le formulaire de contact. Lorsque l’envoi direct est disponible, les coordonnées, les informations sur le projet, le récapitulatif et le message sont enregistrés dans la base de données du site, hébergée par Hostinger, puis signalés à Onde Digital par email. La confirmation affichée, accompagnée d’une référence, indique que la demande a bien été enregistrée ; un email d’accusé de réception vous est également adressé.
             </p>
             <p>
               Les choix du simulateur, le récapitulatif et le brouillon de contact sont conservés dans le stockage de session du navigateur pendant au plus 24 heures, ou jusqu’à la fermeture de la session de l’onglet. Ils évitent une nouvelle saisie et ne sont pas une base de prospects sur le site. Ils peuvent être effacés depuis le récapitulatif ou les réglages du navigateur. Les anciens récapitulatifs locaux sont migrés à leur lecture. Après un envoi direct confirmé, ces données sont supprimées.
@@ -186,8 +190,8 @@
             <p>
               Les données sont accessibles à Gaetan Legar et, uniquement lorsque cela est
               nécessaire, aux prestataires techniques utilisés pour l’hébergement, la
-              messagerie, la maintenance ou la réalisation du service. Le site est hébergé
-              par Hostinger.
+              messagerie, la maintenance ou la réalisation du service. Le site est hébergé par Hostinger. Les paiements en ligne sont traités par Stripe, qui reçoit
+              directement vos coordonnées bancaires ; Onde Digital n’y a pas accès.
             </p>
             <p>
               Onde Digital ne vend ni ne loue vos données personnelles. Les prestataires
@@ -231,7 +235,7 @@
               d’audience, de publicité comportementale ou de suivi marketing. Aucun outil de suivi marketing n’est activé.
             </p>
             <p>
-              Le stockage de session et le cookie de protection du formulaire servent au fonctionnement du parcours. Les polices du site sont hébergées sur le site lui-même : aucune connexion à un service tiers (Google Fonts, CDN) n’est nécessaire pour les afficher. La politique sera mise à jour avant l’activation de tout nouvel outil soumis au consentement.
+              Le stockage de session et le cookie de protection du formulaire servent au fonctionnement du parcours. Les polices du site sont hébergées sur le site lui-même : aucune connexion à un service tiers (Google Fonts, CDN) n’est nécessaire pour les afficher. Le paiement en ligne s’effectue sur la page sécurisée de Stripe, soumise à sa propre politique de confidentialité. La politique sera mise à jour avant l’activation de tout nouvel outil soumis au consentement.
             </p>
           </article>
 
@@ -278,7 +282,7 @@
             </p>
           </article>
 
-          <p class="legal-v35-update">Dernière mise à jour : 4 décembre 2026.</p>
+          <p class="legal-v35-update">Dernière mise à jour : 9 décembre 2026.</p>
         </div>
       </div>
     </section>
@@ -298,7 +302,7 @@
 </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="project.js"></script>
-<script src="app.js?v=20261209b"></script>
+  <script src="project.js?v=20261209c"></script>
+<script src="app.js?v=20261209c"></script>
 </body>
 </html>

@@ -14658,3 +14658,39 @@ main{
   background:var(--navy-700);
   border-color:var(--navy-700);
 }
+
+/* ===== FORMULAIRE — CONFIRMATION RÉELLE (référence enregistrée) ===== */
+:root body .form-status.is-success:not(:empty){border-left-color:#1f7a4d;background:#eef8f2;color:#173d2b;font-weight:600}
+
+/* ===== PARCOURS DE CONFIANCE (accueil, simulateur, contact) ===== */
+.od-trust-section{padding:clamp(56px,7vw,96px) 0;background:linear-gradient(180deg,var(--ivory,#fbfaf6) 0%,#fff 100%)}
+.od-trust{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.od-trust-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.15;margin:.35em 0 .5em;color:var(--navy-900,#111c33)}
+.od-trust-head p{color:#46536b;line-height:1.7;margin:0 0 24px;max-width:46ch}
+.od-trust-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.od-trust-list li{position:relative;background:#fff;border:1px solid #e6eaf2;border-top:3px solid var(--gold-500,#c9a227);border-radius:16px;padding:22px 20px 20px;box-shadow:0 14px 34px rgba(17,28,51,.06)}
+.od-trust-list li:nth-child(even){border-top-color:var(--rose-500,#d4789a)}
+.od-trust-list span{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--gold-700,#8a6a1f);margin-bottom:8px}
+.od-trust-list li:nth-child(even) span{color:var(--rose-700,#a8466c)}
+.od-trust-list strong{display:block;font-size:1.05rem;color:var(--navy-900,#111c33);margin-bottom:6px}
+.od-trust-list p{margin:0;color:#46536b;line-height:1.6;font-size:.95rem}
+.od-next-steps{margin:22px 0 6px;padding:18px 20px;border-radius:14px;background:var(--navy-50,#eef2f8);border-left:4px solid var(--gold-500,#c9a227)}
+.od-next-title{display:block;font-size:1rem;color:var(--navy-900,#111c33);margin-bottom:8px}
+.od-next-steps ol{margin:0;padding-left:1.25em;display:grid;gap:7px;color:#2a3650;line-height:1.55;font-size:.95rem}
+.od-next-steps li::marker{color:var(--gold-700,#8a6a1f);font-weight:800}
+.od-next-steps b{color:var(--navy-900,#111c33)}
+.od-next-steps-dark{background:rgba(255,255,255,.07);border-left-color:var(--gold-300,#e6cf8a);margin:22px 0}
+.od-next-steps-dark .od-next-title,.od-next-steps-dark b{color:#fff}
+.od-next-steps-dark ol{color:rgba(255,255,255,.82)}
+.od-next-steps-dark li::marker{color:var(--gold-300,#e6cf8a)}
+@media (max-width:900px){
+  .od-trust{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .od-trust-list{grid-template-columns:1fr}
+  .od-next-steps{padding:16px}
+}
+
+/* ===== PAGES LÉGALES — mots longs (email) sans débordement sur mobile ===== */
+:root body .legal-v35-article,:root body .legal-v35-aside,:root body .legal-v35-summary{overflow-wrap:break-word}
+:root body .legal-v35-article a[href^="mailto:"]{overflow-wrap:anywhere}
