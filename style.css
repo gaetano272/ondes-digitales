@@ -14423,3 +14423,39 @@ main{
 /* Sur-titres sur fond sombre : doré clair pour rester lisible */
 :root body .services-pro-budget .eyebrow,
 :root body .services-pro-bento-large .eyebrow{ color:var(--gold-300); }
+
+/* =============================================================================
+   ACCUEIL MOBILE — haut de page plus court
+   -----------------------------------------------------------------------------
+   Sur téléphone, le contenu utile arrivait après ~1 500 px. On masque les
+   badges flottants (décoratifs), on réduit l'illustration et on passe les
+   4 arguments en grille 2 × 2.
+   ============================================================================= */
+@media (max-width:650px){
+  :root body.home-v3 .v3-hero-tags{ gap:6px; }
+  :root body.home-v3 .v3-visual-badge{ display:none; }
+  :root body.home-v3 .v3-hero-visual{
+    min-height:260px;
+    margin-top:4px;
+  }
+  :root body.home-v3 .v3-hero-art{
+    width:100%;
+    max-width:340px;
+    margin:0 auto;
+  }
+  :root body.home-v3 .v3-proof-strip{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 12px;
+    padding:20px 16px;
+  }
+  :root body.home-v3 .v3-proof-strip article{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+    padding:0;
+    border:0;
+  }
+  :root body.home-v3 .v3-proof-strip article:after,
+  :root body.home-v3 .v3-proof-strip article:before{ display:none; }
+}
