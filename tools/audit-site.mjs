@@ -153,8 +153,12 @@ for (const full of sourceFilesToScan()) {
 
 const combined = htmlFiles.map(f => read(f)).join("\n");
 
-if (!combined.includes("contact@ondedigital.com")) {
-  warnings.push("Adresse email contact@ondedigital.com non détectée dans les HTML.");
+if (!combined.includes("contact@ondesdigitales.com")) {
+  warnings.push("Adresse email officielle contact@ondesdigitales.com non détectée dans les HTML.");
+}
+
+if (combined.includes("contact@ondedigital.com")) {
+  failures.push("Ancienne adresse email contact@ondedigital.com encore présente dans les HTML.");
 }
 
 if (exists("maintenance.html")) {

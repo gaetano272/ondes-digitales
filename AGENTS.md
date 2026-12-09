@@ -15,7 +15,7 @@ Ne pas réécrire le site sans nécessité. Préférer des corrections minimales
 - Preview de recette : https://ondesdigitales.com/preview/
 - Marque : Onde Digital
 - Fondateur : Gaetan Legar
-- Email actuellement utilisé par le site : contact@ondedigital.com
+- Email officiel : contact@ondesdigitales.com (ne plus utiliser l'ancienne adresse contact@ondedigital.com)
 - Projets clients réels : HYDREAUPRO, Eva Coaching & Sport Santé et Amandine MBeauty
 - Les autres projets affichés comme modèles/démonstrateurs ne doivent jamais être présentés comme clients.
 - Les prix de maintenance attendus sont : 69 €, 149 €, 249 € / mois.
@@ -43,7 +43,7 @@ Ne pas réécrire le site sans nécessité. Préférer des corrections minimales
   - api/validation.php
   - api/contact.php
 - Conserver les valeurs techniques des champs de formulaire si le backend les valide.
-- Ne pas confondre l'URL du site `ondesdigitales.com` avec l'adresse email historique `contact@ondedigital.com`.
+- L'email officiel est `contact@ondesdigitales.com` ; ne pas réintroduire l'ancienne adresse `contact@ondedigital.com`.
 - Pour chaque correction CSS, vérifier desktop, tablette et mobile.
 - Ne pas modifier plusieurs zones sans rapport dans le même correctif.
 
