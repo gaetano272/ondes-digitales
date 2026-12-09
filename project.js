@@ -13,7 +13,9 @@
       const id = clean(params.get(kind),80);
       if (!id) return [];
       const map = kind === 'modele' ? models : inspirations;
-      return [{kind,id,label: Object.hasOwn(map,id) ? map[id] : `Référence à préciser (${id})`}];
+      // Modèles ajoutés depuis l’espace admin : leur nom accompagne le lien (?nom=).
+      const named = kind === 'modele' ? clean(params.get('nom'),80) : '';
+      return [{kind,id,label: Object.hasOwn(map,id) ? map[id] : named || `Référence à préciser (${id})`}];
     });
   }
   const originText = sources => Array.isArray(sources) ? sources.filter(record).map(s => `${s.kind === 'modele' ? 'Modèle de démonstration' : 'Projet de référence'} : ${clean(s.label)}`).join(' · ') : '';

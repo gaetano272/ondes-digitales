@@ -1,0 +1,43 @@
+/* Page de paiement sécurisé — Onde Digital (bleu nuit, doré, violet de marque) */
+.od-pay-page{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#eef2f8 0%,#fbfaf6 55%);color:#111c33}
+.od-pay-wrap{width:min(100% - 32px,720px);margin-inline:auto}
+.od-pay-header{background:#111c33;color:#fff;padding:14px 0}
+.od-pay-header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.od-pay-brand img{display:block;height:34px;width:auto;filter:brightness(0) invert(1)}
+.od-pay-secure{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;color:#e6cf8a;letter-spacing:.01em}
+.od-pay-main{flex:1;padding:40px 0 56px}
+.od-pay-card{background:#fff;border:1px solid #dfe5ef;border-top:4px solid #c9a227;border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:0 18px 50px rgba(17,28,51,.08)}
+.od-pay-card h1{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.2;margin:.2em 0 .6em;color:#111c33}
+.od-pay-card p{line-height:1.65;color:#2a3650}
+.od-pay-eyebrow{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6a1f;background:#fbf6e8;border:1px solid #f5ead0;border-radius:999px;padding:5px 12px}
+.od-pay-lines{margin:22px 0 6px;padding:0;border:1px solid #e6eaf2;border-radius:14px;overflow:hidden}
+.od-pay-lines div{display:flex;justify-content:space-between;gap:18px;padding:13px 16px;border-bottom:1px solid #eef1f6}
+.od-pay-lines div:last-child{border-bottom:0}
+.od-pay-lines dt{color:#5a6780;font-weight:600;flex:0 0 auto}
+.od-pay-lines dd{margin:0;text-align:right;font-weight:600;color:#111c33;overflow-wrap:anywhere}
+.od-pay-total{background:#111c33}
+.od-pay-total dt{color:#e6cf8a!important}
+.od-pay-total dd{color:#fff!important;font-size:1.35rem;font-weight:800}
+.od-pay-vat{font-size:.86rem;color:#5a6780!important;margin:6px 2px 18px}
+.od-pay-form{display:grid;gap:16px;margin:8px 0 22px}
+.od-pay-consent{display:flex;gap:12px;align-items:flex-start;line-height:1.55;font-size:.97rem;cursor:pointer}
+.od-pay-consent input{width:20px;height:20px;margin-top:2px;accent-color:#6d28d9;flex:0 0 auto}
+.od-pay-consent a,.od-pay-trust a,.od-pay-notice a,.od-pay-footer a{color:#6d28d9;font-weight:700}
+.od-pay-button{width:100%;justify-content:center;font-size:1.08rem;padding:16px 22px;min-height:54px}
+.od-pay-trust{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid #eef1f6;display:grid;gap:10px}
+.od-pay-trust li{position:relative;padding-left:26px;line-height:1.55;color:#2a3650;font-size:.95rem}
+.od-pay-trust li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:#c9a227;box-shadow:0 0 0 4px #fbf6e8}
+.od-pay-notice{background:#eef2f8;border-left:4px solid #1f3561;padding:12px 14px;border-radius:8px}
+.od-pay-error{background:#fdf2f6;border-left:4px solid #a8466c;padding:12px 14px;border-radius:8px;color:#5c1f38!important;font-weight:600}
+.od-pay-test{background:#fff7d6;border:1px dashed #c9a227;color:#5c4510;padding:10px 14px;border-radius:10px;font-weight:700;font-size:.92rem;margin:0 0 16px}
+.od-pay-done{text-align:center}
+.od-pay-done .od-pay-lines{text-align:left}
+.od-pay-check{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#eef8f2;color:#1f7a4d;font-size:2rem;font-weight:800;border:2px solid #bfe3cf}
+.od-pay-footer{background:#111c33;color:#c7cfdd;font-size:.86rem;padding:18px 0;text-align:center}
+.od-pay-footer a{color:#e6cf8a}
+@media (max-width:520px){
+  .od-pay-lines div{flex-direction:column;gap:4px}
+  .od-pay-lines dd{text-align:left}
+  .od-pay-brand img{height:28px}
+  .od-pay-secure{font-size:.8rem}
+}
