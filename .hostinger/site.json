@@ -1,0 +1,6 @@
+{
+  "domain": "ondesdigitales.com",
+  "username": "u447415015",
+  "type": "static",
+  "note": "Ne JAMAIS déployer par archive : public_html contient aussi les sites de démonstration (peinture, boulangerie, valmont, aquatherm, restaurant, boucherie, kine-osteo, bricolage, luxury-location). Envoyer uniquement les fichiers modifiés."
+}
