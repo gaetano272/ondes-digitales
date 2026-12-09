@@ -75,19 +75,11 @@ function a_fail(string $title, string $text): never {
 }
 
 // ------------------------------------------------------------ Démarrage
-if (!od_ready()) a_fail('Configuration absente', 'Le fichier de configuration privé est introuvable. L’espace admin sera disponible après l’installation sur le serveur.');
-try {
-    od_db();
-} catch (Throwable $e) {
-    error_log('Onde Digital admin: ' . $e->getMessage());
-    a_fail('Base de données injoignable', 'La base de données ne répond pas. Réessayez dans quelques minutes.');
-}
-
 ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
 ini_set('session.gc_maxlifetime', '14400');
 session_name('od_admin');
-session_set_cookie_params(['lifetime' => 0, 'path' => '/admin/', 'secure' => !od_dev(), 'httponly' => true, 'samesite' => 'Lax']);
+session_set_cookie_params(['lifetime' => 0, 'path' => '/admin/', 'secure' => !od_dev() && (od_ready() || a_https()), 'httponly' => true, 'samesite' => 'Lax']);
 session_start();
 $_SESSION['csrf'] ??= od_token(32);
 $_SESSION['flash'] ??= [];
@@ -98,6 +90,88 @@ $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 if ($method === 'POST' && !hash_equals($_SESSION['csrf'], (string)($_POST['csrf'] ?? ''))) {
     a_flash('error', 'Le formulaire a expiré. Merci de recommencer.');
     a_go($page === 'deconnexion' ? '' : 'p=' . rawurlencode($page) . (isset($_GET['id']) ? '&id=' . (int)$_GET['id'] : ''));
+}
+
+function a_https(): bool {
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+}
+
+// Emplacement de la configuration : hors du dossier public si possible.
+function a_config_target(): ?string {
+    $outside = dirname(OD_ROOT) . '/onde-private';
+    if ((@is_dir($outside) || @mkdir($outside, 0700, true)) && @is_writable($outside)) return $outside . '/config.php';
+    return @is_writable(OD_PRIVATE) ? OD_PRIVATE . '/config.php' : null;
+}
+
+// Première installation : connexion à la base saisie par le propriétaire du site.
+// Les identifiants ne transitent que par ce formulaire (HTTPS) et restent sur le serveur.
+function a_install_database(string $method): never {
+    $setup = @is_file(OD_PRIVATE . '/setup.php') ? (require OD_PRIVATE . '/setup.php') : [];
+    $hash = is_array($setup) ? (string)($setup['setup_code_hash'] ?? '') : '';
+    if ($hash === '') a_fail('Installation en attente', 'Le code d’installation n’a pas encore été préparé sur le serveur.');
+    $error = '';
+    $values = ['db_name' => '', 'db_user' => '', 'db_host' => 'localhost'];
+    if ($method === 'POST') {
+        $_SESSION['setup_tries'] = (int)($_SESSION['setup_tries'] ?? 0) + 1;
+        foreach ($values as $key => $default) $values[$key] = trim((string)($_POST[$key] ?? $default));
+        $pass = (string)($_POST['db_pass'] ?? '');
+        if ($_SESSION['setup_tries'] > 10) {
+            $error = 'Trop de tentatives : fermez le navigateur puis réessayez plus tard.';
+        } elseif (!password_verify(trim((string)($_POST['code'] ?? '')), $hash)) {
+            usleep(400000);
+            $error = 'Code d’installation incorrect.';
+        } elseif (!preg_match('/^[A-Za-z0-9_]{1,64}$/', $values['db_name']) || !preg_match('/^[A-Za-z0-9_]{1,64}$/', $values['db_user']) || !preg_match('/^[A-Za-z0-9.-]{1,100}(:\d{2,5})?$/', $values['db_host'])) {
+            $error = 'Nom de base, utilisateur ou serveur invalide (lettres, chiffres et _ uniquement).';
+        } else {
+            [$dbHost, $dbPort] = array_pad(explode(':', $values['db_host'], 2), 2, '3306');
+            try {
+                new PDO(sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $dbHost, (int)$dbPort, $values['db_name']), $values['db_user'], $pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 5]);
+            } catch (Throwable $e) {
+                $error = 'La base refuse la connexion : vérifiez le nom de la base, l’utilisateur et le mot de passe (tels qu’affichés dans hPanel).';
+            }
+            if ($error === '') {
+                $host = strtolower(preg_replace('/^www\./', '', (string)($_SERVER['HTTP_HOST'] ?? 'ondesdigitales.com')) ?? '');
+                $config = [
+                    'db' => ['host' => $dbHost, 'port' => (int)$dbPort, 'name' => $values['db_name'], 'user' => $values['db_user'], 'pass' => $pass],
+                    'app_key' => base64_encode(random_bytes(32)),
+                    'setup_code_hash' => $hash,
+                    'site_url' => (a_https() ? 'https://' : 'http://') . $host,
+                ];
+                if (!a_https()) $config['cookie_secure'] = false;
+                $php = "<?php\n// Configuration privée créée par l'installation du " . date('d/m/Y H:i') . ". Ne jamais partager ni publier.\nreturn " . var_export($config, true) . ";\n";
+                $target = a_config_target();
+                if ($target === null || file_put_contents($target, $php, LOCK_EX) === false) {
+                    $error = 'Impossible d’enregistrer la configuration sur le serveur (droits d’écriture).';
+                } else {
+                    @chmod($target, 0600);
+                    $_SESSION['setup_ok'] = true;
+                    $_SESSION['setup_tries'] = 0;
+                    a_flash('success', 'Base de données connectée. Dernière étape : créez votre accès administrateur.');
+                    a_go('');
+                }
+            }
+        }
+    }
+    a_start('Installation', '', false);
+    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-onde-digital-horizontal.webp" alt="Onde Digital" width="600" height="120"><h1>Installation — étape 1 sur 2</h1>';
+    echo '<p>Reliez le site à sa base de données. Dans hPanel : <em>Bases de données → Gestion</em>, créez une base MySQL, puis recopiez ici son nom, son utilisateur et son mot de passe.</p>';
+    if ($error) echo '<p class="a-flash a-flash-error" role="alert">' . od_e($error) . '</p>';
+    echo '<form method="post" class="a-form">' . a_csrf();
+    echo '<label>Code d’installation<input name="code" required autocomplete="off" spellcheck="false"></label>';
+    echo '<label>Nom de la base<input name="db_name" required value="' . od_e($values['db_name']) . '" placeholder="u447415015_onde" autocomplete="off" spellcheck="false"></label>';
+    echo '<label>Utilisateur de la base<input name="db_user" required value="' . od_e($values['db_user']) . '" placeholder="u447415015_onde" autocomplete="off" spellcheck="false"></label>';
+    echo '<label>Mot de passe de la base<input type="password" name="db_pass" required autocomplete="new-password"></label>';
+    echo '<details><summary>Serveur (laisser « localhost »)</summary><label>Serveur MySQL<input name="db_host" value="' . od_e($values['db_host']) . '" spellcheck="false"></label></details>';
+    echo '<button class="a-btn a-btn-primary" type="submit">Connecter la base</button></form></section>';
+    a_end();
+}
+
+if (!od_ready()) a_install_database($method);
+try {
+    od_db();
+} catch (Throwable $e) {
+    error_log('Onde Digital admin: ' . $e->getMessage());
+    a_fail('Base de données injoignable', 'La base de données ne répond pas. Réessayez dans quelques minutes.');
 }
 
 $hasAdmin = (int)od_q('SELECT COUNT(*) FROM od_admins')->fetchColumn() > 0;
@@ -135,7 +209,7 @@ if (!$hasAdmin) {
         $hash = (string)(od_config()['setup_code_hash'] ?? '');
         if (!od_rate_allow('setup|' . $ip, 10, 3600)) {
             $error = 'Trop de tentatives. Réessayez dans une heure.';
-        } elseif ($hash === '' || !password_verify(trim((string)($_POST['code'] ?? '')), $hash)) {
+        } elseif (empty($_SESSION['setup_ok']) && ($hash === '' || !password_verify(trim((string)($_POST['code'] ?? '')), $hash))) {
             $error = 'Code d’installation incorrect.';
         } else {
             $email = strtolower(a_post('email', 254));
@@ -146,6 +220,8 @@ if (!$hasAdmin) {
                 $account = od_q('SELECT * FROM od_admins WHERE email = ?', [$email])->fetch();
                 $imported = od_models_import_page();
                 if ($imported) od_models_publish();
+                unset($_SESSION['setup_ok']);
+                if (is_file(OD_PRIVATE . '/setup.php')) @unlink(OD_PRIVATE . '/setup.php');
                 od_event('admin', 'Espace admin créé pour ' . $email);
                 a_flash('success', 'Bienvenue ! Votre espace est prêt' . ($imported ? " : $imported modèles ont été repris de la page Modèles." : '.'));
                 a_login($account);
@@ -153,11 +229,12 @@ if (!$hasAdmin) {
         }
     }
     a_start('Installation', '', false);
-    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-onde-digital-horizontal.webp" alt="Onde Digital" width="600" height="120"><h1>Créer votre accès administrateur</h1>';
-    echo '<p>Saisissez le code d’installation reçu, puis choisissez votre mot de passe. Ce code ne sert qu’une seule fois.</p>';
+    $codeNeeded = empty($_SESSION['setup_ok']);
+    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-onde-digital-horizontal.webp" alt="Onde Digital" width="600" height="120"><h1>' . ($codeNeeded ? 'Créer votre accès administrateur' : 'Installation — étape 2 sur 2') . '</h1>';
+    echo '<p>' . ($codeNeeded ? 'Saisissez le code d’installation reçu, puis choisissez votre mot de passe. Ce code ne sert qu’une seule fois.' : 'Choisissez l’email et le mot de passe qui vous serviront à entrer dans votre espace.') . '</p>';
     if ($error) echo '<p class="a-flash a-flash-error" role="alert">' . od_e($error) . '</p>';
     echo '<form method="post" class="a-form">' . a_csrf();
-    echo '<label>Code d’installation<input name="code" required autocomplete="off" spellcheck="false"></label>';
+    if ($codeNeeded) echo '<label>Code d’installation<input name="code" required autocomplete="off" spellcheck="false"></label>';
     echo '<label>Votre email<input type="email" name="email" required value="' . od_e(a_post('email') ?: 'contact@ondesdigitales.com') . '" autocomplete="username"></label>';
     echo '<label>Mot de passe (12 caractères minimum)<input type="password" name="password" required minlength="12" autocomplete="new-password"></label>';
     echo '<label>Confirmer le mot de passe<input type="password" name="password2" required minlength="12" autocomplete="new-password"></label>';
