@@ -14254,3 +14254,51 @@ main{
 .v3-visual-badge > span .ico { width: 19px; height: 19px; }
 
 .simulator-page .sim-choice-grid label:has(input:checked) i { background: linear-gradient(145deg, #7c3aed, #4c1d95); }
+
+/* =============================================================================
+   ACCENT DORÉ — équilibre de la palette
+   -----------------------------------------------------------------------------
+   Retour client : « trop de violet ». Le violet reste la couleur de marque
+   (boutons, liens, navigation) ; le doré prend les petits accents
+   (sur-titres, numéros d'étapes, contours des cartes, footer).
+   Pour revenir en arrière : supprimer ce bloc.
+   ============================================================================= */
+:root{
+  --gold-700:#8a6a1f;   /* texte doré lisible sur fond clair (contraste AA) */
+  --gold-500:#c9a227;
+  --gold-300:#e6cf8a;
+  --gold-50:#fbf6e8;
+}
+
+/* Sur-titres (« Développeur web à Vernon ») */
+body .v3-eyebrow{ color:var(--gold-700); }
+
+/* Fin du titre principal : dégradé violet → doré */
+body .v3-hero-copy h1 span{
+  background:linear-gradient(115deg,#4c10b5 10%,#8d42f4 55%,#c9a227 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+
+/* Cartes « Créer / Être visible / Suivre » : contour et numéros dorés */
+body .v3-service-card{ background:var(--gold-300); }
+body .v3-service-card h3:before{ color:var(--gold-700); }
+body .v3-service-card:hover{ filter:drop-shadow(0 22px 30px rgba(138,106,31,.18)); }
+
+/* Méthode : pastilles d'étapes dorées */
+body .v3-method-grid i,
+body.home-v3 .v3-method-grid i,
+.home-v3 .v3-method-section .v3-method-grid i{
+  color:var(--gold-700);
+  background:var(--gold-50);
+  border-color:var(--gold-300);
+  box-shadow:0 12px 26px rgba(138,106,31,.1);
+}
+body .v3-method-grid article>span,
+.home-v3 .v3-method-section .v3-method-grid article>span{ color:var(--gold-700); }
+.home-v3 .v3-method-section .v3-method-grid article:not(:last-child):after{
+  background:linear-gradient(90deg,rgba(201,162,39,.25),rgba(201,162,39,.55));
+}
+
+/* Footer : liens au survol dorés */
+body .footer-column a:hover{ color:var(--gold-300); }
