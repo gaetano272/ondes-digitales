@@ -168,6 +168,9 @@ $$('[data-projects-slider]').forEach(slider => {
     previousButton.disabled = currentProject === 0;
     nextButton.disabled = currentProject === lastPosition;
 
+    // Tous les projets tiennent à l'écran : flèches et compteur inutiles.
+    slider.classList.toggle('is-static', cards.length <= visible);
+
     cards.forEach((card, index) => {
       const isVisible = index >= currentProject && index < currentProject + visible;
       card.toggleAttribute('inert', !isVisible);
@@ -177,7 +180,9 @@ $$('[data-projects-slider]').forEach(slider => {
     if (status) {
       const first = cards.length ? currentProject + 1 : 0;
       const last = Math.min(currentProject + visible, cards.length);
-      status.textContent = `${first}–${last} / ${cards.length} projets`;
+      status.textContent = first === last
+        ? `${first} / ${cards.length} projets`
+        : `${first}–${last} / ${cards.length} projets`;
     }
   };
 
