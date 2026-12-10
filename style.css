@@ -14694,3 +14694,15 @@ main{
 /* ===== PAGES LÉGALES — mots longs (email) sans débordement sur mobile ===== */
 :root body .legal-v35-article,:root body .legal-v35-aside,:root body .legal-v35-summary{overflow-wrap:break-word}
 :root body .legal-v35-article a[href^="mailto:"]{overflow-wrap:anywhere}
+
+/* =========================================================
+   LOGO ONDES DIGITALES (10/12/2026)
+   Le mot-symbole est plus long : on garde la hauteur d'avant
+   (37 px en-tête, 32 px mobile, 40 px pied de page) en élargissant
+   la largeur maximale au nouveau format (716 × 120).
+   ========================================================= */
+.brand-logo-header{height:37px;max-width:221px}
+.brand-logo-footer{height:40px;max-width:239px}
+@media(max-width:650px){
+  .brand-logo-header{height:32px;max-width:191px}
+}

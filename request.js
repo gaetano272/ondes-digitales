@@ -93,7 +93,7 @@
     if(!form.reportValidity())return;
     save();
     const text=requestText();
-    const url=`mailto:contact@ondesdigitales.com?subject=${encodeURIComponent('Demande Onde Digital — '+service.value)}&body=${encodeURIComponent(text)}`;
+    const url=`mailto:contact@ondesdigitales.com?subject=${encodeURIComponent('Demande Ondes Digitales — '+service.value)}&body=${encodeURIComponent(text)}`;
     if(url.length>7500){status.textContent='Cette demande est longue : utilisez « Copier ma demande », puis collez-la dans un email à contact@ondesdigitales.com.';return;}
     location.href=url;
     status.textContent='Votre messagerie a été sollicitée. Vérifiez le message et envoyez-le depuis votre messagerie ; le site ne confirme aucun envoi.';

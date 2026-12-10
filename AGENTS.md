@@ -1,8 +1,8 @@
-# AGENTS.md — Onde Digital
+# AGENTS.md — Ondes Digitales
 
 ## Mission
 
-Ce dépôt contient le site Onde Digital. Avant toute modification, auditer l'existant et distinguer :
+Ce dépôt contient le site Ondes Digitales. Avant toute modification, auditer l'existant et distinguer :
 1. les erreurs bloquantes ;
 2. les incohérences visuelles ;
 3. les améliorations non bloquantes.
@@ -13,7 +13,7 @@ Ne pas réécrire le site sans nécessité. Préférer des corrections minimales
 
 - Domaine public : https://ondesdigitales.com/
 - Preview de recette : https://ondesdigitales.com/preview/
-- Marque : Onde Digital
+- Marque : Ondes Digitales (nom aligné sur le domaine depuis le 10 décembre 2026 ; l'ancien nom « Onde Digital » reste seulement en `alternateName` dans le JSON-LD)
 - Fondateur : Gaetan Legar
 - Email officiel : contact@ondesdigitales.com (ne plus utiliser l'ancienne adresse contact@ondedigital.com)
 - Projets clients réels : HYDREAUPRO, Eva Coaching & Sport Santé et Amandine MBeauty

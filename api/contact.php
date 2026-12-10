@@ -71,6 +71,6 @@ try {
     respond(200, ['ok' => true, 'ref' => $created['ref'], 'ack' => (bool)$request['mail_client_ok']]);
 } catch (Throwable $error) {
     // Aucun contenu de message, identifiant ou réponse technique exposé au visiteur.
-    error_log('Onde Digital contact: ' . get_class($error) . ' ' . $error->getMessage());
+    error_log('Ondes Digitales contact: ' . get_class($error) . ' ' . $error->getMessage());
     respond(503, ['ok' => false]);
 }

@@ -104,7 +104,7 @@ function od_payment_send_link(array $p): bool {
         . "Un reçu vous est envoyé dès le paiement validé.\n\n"
         . "Une question avant de payer ? Répondez simplement à cet email.\n"
         . od_signature();
-    $ok = od_mail($p['client_email'], 'Votre lien de paiement — ' . $p['label'], $text, od_notify_email(), 'Onde Digital');
+    $ok = od_mail($p['client_email'], 'Votre lien de paiement — ' . $p['label'], $text, od_notify_email(), 'Ondes Digitales');
     od_event('paiement', $ok ? 'Lien envoyé par email à ' . $p['client_email'] : 'Échec d\'envoi du lien à ' . $p['client_email'], 'P' . $p['id']);
     return $ok;
 }
@@ -130,7 +130,7 @@ function od_payment_checkout(array $p): string {
         ]],
         'metadata' => ['payment_id' => (string)$p['id'], 'ref' => (string)($p['request_ref'] ?? '')],
         'payment_intent_data' => [
-            'description' => mb_substr('Onde Digital — ' . od_payment_title($p), 0, 250),
+            'description' => mb_substr('Ondes Digitales — ' . od_payment_title($p), 0, 250),
             'metadata' => ['payment_id' => (string)$p['id'], 'ref' => (string)($p['request_ref'] ?? '')],
         ],
     ]);
@@ -176,11 +176,11 @@ function od_payment_paid(int $id): void {
     $next = $p['kind'] === 'acompte'
         ? "Votre projet est maintenant lancé. Je vous recontacte pour la suite : contenus, accès et premier point d'étape."
         : 'Merci pour votre confiance.';
-    od_mail($p['client_email'], 'Paiement bien reçu — Onde Digital',
+    od_mail($p['client_email'], 'Paiement bien reçu — Ondes Digitales',
         "Bonjour" . ($first !== '' ? " $first" : '') . ",\n\nJe confirme la bonne réception de votre paiement.\n\n"
         . "Objet : " . od_payment_title($p) . "\nMontant : " . od_money((int)$p['amount_cents']) . " (TVA non applicable, art. 293 B du CGI)\n"
         . "Date : " . date('d/m/Y') . "\n\n$next\n\nLa facture correspondante vous sera adressée par email.\n" . od_signature(),
-        od_notify_email(), 'Onde Digital');
+        od_notify_email(), 'Ondes Digitales');
 }
 
 // ------------------------------------------------------------ Webhook
@@ -219,7 +219,7 @@ function od_stripe_create_webhook(): string {
     $endpoint = od_stripe_request('POST', '/v1/webhook_endpoints', [
         'url' => $url,
         'enabled_events' => OD_STRIPE_EVENTS,
-        'description' => 'Onde Digital — paiements du site',
+        'description' => 'Ondes Digitales — paiements du site',
         'api_version' => OD_STRIPE_VERSION,
     ]);
     if (empty($endpoint['secret'])) throw new RuntimeException('Stripe n\'a pas renvoyé de secret de webhook.');

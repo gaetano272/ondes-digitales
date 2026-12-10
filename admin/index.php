@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Espace admin Onde Digital : demandes, modèles, paiements, réglages.
+// Espace admin Ondes Digitales : demandes, modèles, paiements, réglages.
 require dirname(__DIR__) . '/_prive/lib/bootstrap.php';
 require dirname(__DIR__) . '/_prive/lib/requests.php';
 require dirname(__DIR__) . '/_prive/lib/models.php';
@@ -22,9 +22,9 @@ function a_start(string $title, string $active = '', bool $nav = true): void {
         try { $newCount = (int)od_q("SELECT COUNT(*) FROM od_requests WHERE status = 'nouvelle'")->fetchColumn(); } catch (Throwable $e) {}
     }
     echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">';
-    echo '<title>' . od_e($title) . ' · Admin Onde Digital</title><link rel="stylesheet" href="admin.css?v=1"><link rel="icon" href="../assets/favicon-32.png"><script src="admin.js?v=2" defer></script></head><body class="' . ($nav ? 'a-app' : 'a-auth') . '">';
+    echo '<title>' . od_e($title) . ' · Admin Ondes Digitales</title><link rel="stylesheet" href="admin.css?v=1"><link rel="icon" href="../assets/favicon-32.png"><script src="admin.js?v=2" defer></script></head><body class="' . ($nav ? 'a-app' : 'a-auth') . '">';
     if ($nav) {
-        echo '<header class="a-top"><a class="a-brand" href="./"><img src="../assets/logo-onde-digital-horizontal-blanc.webp" alt="Onde Digital" width="600" height="120"><span>Admin</span></a>';
+        echo '<header class="a-top"><a class="a-brand" href="./"><img src="../assets/logo-ondes-digitales-horizontal-blanc.webp" alt="Ondes Digitales" width="716" height="120"><span>Admin</span></a>';
         echo '<button class="a-menu" type="button" aria-expanded="false" aria-controls="a-nav">Menu</button>';
         echo '<nav id="a-nav" class="a-nav" aria-label="Administration">';
         foreach ($items as $key => $label) {
@@ -153,7 +153,7 @@ function a_install_database(string $method): never {
         }
     }
     a_start('Installation', '', false);
-    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-onde-digital-horizontal.webp" alt="Onde Digital" width="600" height="120"><h1>Installation — étape 1 sur 2</h1>';
+    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-ondes-digitales-horizontal.webp" alt="Ondes Digitales" width="716" height="120"><h1>Installation — étape 1 sur 2</h1>';
     echo '<p>Reliez le site à sa base de données. Dans hPanel : <em>Bases de données → Gestion</em>, créez une base MySQL, puis recopiez ici son nom, son utilisateur et son mot de passe.</p>';
     if ($error) echo '<p class="a-flash a-flash-error" role="alert">' . od_e($error) . '</p>';
     echo '<form method="post" class="a-form">' . a_csrf();
@@ -170,7 +170,7 @@ if (!od_ready()) a_install_database($method);
 try {
     od_db();
 } catch (Throwable $e) {
-    error_log('Onde Digital admin: ' . $e->getMessage());
+    error_log('Ondes Digitales admin: ' . $e->getMessage());
     a_fail('Base de données injoignable', 'La base de données ne répond pas. Réessayez dans quelques minutes.');
 }
 
@@ -230,7 +230,7 @@ if (!$hasAdmin) {
     }
     a_start('Installation', '', false);
     $codeNeeded = empty($_SESSION['setup_ok']);
-    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-onde-digital-horizontal.webp" alt="Onde Digital" width="600" height="120"><h1>' . ($codeNeeded ? 'Créer votre accès administrateur' : 'Installation — étape 2 sur 2') . '</h1>';
+    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-ondes-digitales-horizontal.webp" alt="Ondes Digitales" width="716" height="120"><h1>' . ($codeNeeded ? 'Créer votre accès administrateur' : 'Installation — étape 2 sur 2') . '</h1>';
     echo '<p>' . ($codeNeeded ? 'Saisissez le code d’installation reçu, puis choisissez votre mot de passe. Ce code ne sert qu’une seule fois.' : 'Choisissez l’email et le mot de passe qui vous serviront à entrer dans votre espace.') . '</p>';
     if ($error) echo '<p class="a-flash a-flash-error" role="alert">' . od_e($error) . '</p>';
     echo '<form method="post" class="a-form">' . a_csrf();
@@ -252,7 +252,7 @@ if (!$admin) {
                 if ($account) {
                     $token = od_token(32);
                     od_q('UPDATE od_admins SET reset_hash = ?, reset_expires = ? WHERE id = ?', [hash('sha256', $token), time() + 3600, $account['id']]);
-                    od_mail($account['email'], 'Réinitialiser votre mot de passe — Admin Onde Digital',
+                    od_mail($account['email'], 'Réinitialiser votre mot de passe — Admin Ondes Digitales',
                         "Bonjour,\n\nPour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n" . od_site_url() . '/admin/?p=reinitialiser&token=' . $token
                         . "\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez cet email : votre mot de passe actuel reste valable.\n");
                     od_event('admin', 'Demande de réinitialisation du mot de passe');
@@ -316,7 +316,7 @@ if (!$admin) {
         }
     }
     a_start('Connexion', '', false);
-    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-onde-digital-horizontal.webp" alt="Onde Digital" width="600" height="120"><h1>Espace admin</h1>';
+    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-ondes-digitales-horizontal.webp" alt="Ondes Digitales" width="716" height="120"><h1>Espace admin</h1>';
     if ($error) echo '<p class="a-flash a-flash-error" role="alert">' . od_e($error) . '</p>';
     echo '<form method="post" action="?p=connexion" class="a-form">' . a_csrf() . '<input type="hidden" name="next" value="' . od_e($next) . '">';
     echo '<label>Email<input type="email" name="email" required autocomplete="username" value="' . od_e(a_post('email')) . '"></label>';
@@ -489,7 +489,7 @@ case 'demande':
     echo '<form method="post" class="a-inline">' . a_csrf() . '<input type="hidden" name="action" value="statut"><label class="a-sr" for="status">Statut</label><select id="status" name="status" data-autosubmit>';
     foreach (OD_REQUEST_STATUSES as $key => $label) echo '<option value="' . $key . '"' . ($r['status'] === $key ? ' selected' : '') . '>' . od_e($label) . '</option>';
     echo '</select><button class="a-btn a-btn-small">Changer</button></form></div>';
-    $reply = 'mailto:' . rawurlencode($r['email']) . '?subject=' . rawurlencode('Votre demande ' . $r['ref'] . ' — Onde Digital') . '&body=' . rawurlencode("Bonjour " . trim(explode(' ', $r['name'])[0]) . ",\n\n");
+    $reply = 'mailto:' . rawurlencode($r['email']) . '?subject=' . rawurlencode('Votre demande ' . $r['ref'] . ' — Ondes Digitales') . '&body=' . rawurlencode("Bonjour " . trim(explode(' ', $r['name'])[0]) . ",\n\n");
     echo '<div class="a-inline a-quick"><a class="a-btn a-btn-primary" href="' . od_e($reply) . '">Répondre par email</a>' . ($r['phone'] ? '<a class="a-btn" href="tel:' . od_e(preg_replace('/[^0-9+]/', '', $r['phone'])) . '">Appeler ' . od_e($r['phone']) . '</a>' : '') . '</div>';
     echo '<div class="a-grid2"><section class="a-card"><h2>Le besoin</h2><dl class="a-dl">';
     foreach (od_request_lines($r) as $label => $value) echo '<div><dt>' . od_e($label) . '</dt><dd>' . ($label === 'Site actuel' && filter_var($value, FILTER_VALIDATE_URL) ? '<a href="' . od_e($value) . '" target="_blank" rel="noopener noreferrer">' . od_e($value) . '</a>' : od_e($value)) . '</dd></div>';
@@ -769,7 +769,7 @@ case 'reglages':
                 elseif ($pass !== '') od_set_secret('smtp_pass', mb_substr($pass, 0, 300));
                 a_flash('success', 'Réglages email enregistrés.');
             } elseif ($section === 'email-test') {
-                $ok = od_mail(od_notify_email(), 'Test d’envoi — Admin Onde Digital', "Ceci est un email de test envoyé depuis votre espace admin.\n\nSi vous le lisez, les notifications de demandes et de paiements fonctionnent.\n" . od_signature());
+                $ok = od_mail(od_notify_email(), 'Test d’envoi — Admin Ondes Digitales', "Ceci est un email de test envoyé depuis votre espace admin.\n\nSi vous le lisez, les notifications de demandes et de paiements fonctionnent.\n" . od_signature());
                 a_flash($ok ? 'success' : 'error', $ok ? 'Email de test envoyé à ' . od_notify_email() . ' : vérifiez votre boîte (et les indésirables).' : 'L’envoi a échoué : vérifiez le serveur, le port, l’identifiant et le mot de passe. Détail dans l’activité du tableau de bord.');
             } elseif ($section === 'stripe') {
                 $key = trim((string)($_POST['stripe_secret'] ?? ''));

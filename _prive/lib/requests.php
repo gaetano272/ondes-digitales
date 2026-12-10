@@ -69,7 +69,7 @@ function od_request_notify(array $r): void {
         . "Votre demande :\n- Besoin : {$r['service']}\n- Budget : {$r['budget']}\n- Délai : " . ($r['timeline'] ?: 'Non précisé') . "\n\n"
         . "Vous pouvez répondre directement à cet email pour ajouter une précision ou un document.\n"
         . od_signature();
-    $clientOk = od_mail($r['email'], 'Votre demande ' . $r['ref'] . ' est bien reçue — Onde Digital', $client, od_notify_email(), 'Onde Digital');
+    $clientOk = od_mail($r['email'], 'Votre demande ' . $r['ref'] . ' est bien reçue — Ondes Digitales', $client, od_notify_email(), 'Ondes Digitales');
 
     od_q('UPDATE od_requests SET mail_admin_ok = ?, mail_client_ok = ? WHERE id = ?', [(int)$adminOk, (int)$clientOk, $r['id']]);
     if (!$adminOk) od_event('email_echec', 'Notification de demande non envoyée : consultez l\'admin', $r['ref']);

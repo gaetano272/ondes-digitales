@@ -24,7 +24,7 @@ try {
         $stripeReady = od_stripe_ready();
     }
 } catch (Throwable $e) {
-    error_log('Onde Digital paiement: ' . $e->getMessage());
+    error_log('Ondes Digitales paiement: ' . $e->getMessage());
     $error = 'Le service de paiement est momentanément indisponible. Réessayez dans quelques minutes ou écrivez-moi.';
 }
 
@@ -77,9 +77,9 @@ $kindLabel = $payment ? (OD_PAYMENT_KINDS[$payment['kind']] ?? 'Paiement') : '';
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title><?= $payment ? od_e($kindLabel . ' — ' . $payment['label']) . ' | Paiement sécurisé' : 'Paiement' ?> | Onde Digital</title>
+<title><?= $payment ? od_e($kindLabel . ' — ' . $payment['label']) . ' | Paiement sécurisé' : 'Paiement' ?> | Ondes Digitales</title>
 <meta name="theme-color" content="#111c33">
-<link rel="stylesheet" href="style.css?v=20261209c">
+<link rel="stylesheet" href="style.css?v=20261210">
 <link rel="stylesheet" href="assets/paiement.css?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -87,7 +87,7 @@ $kindLabel = $payment ? (OD_PAYMENT_KINDS[$payment['kind']] ?? 'Paiement') : '';
 <body class="od-pay-page">
 <header class="od-pay-header">
   <div class="od-pay-wrap od-pay-header-inner">
-    <a href="index.html" class="od-pay-brand" aria-label="Onde Digital — Accueil"><img src="assets/logo-onde-digital-horizontal.webp" alt="Onde Digital" width="600" height="120"></a>
+    <a href="index.html" class="od-pay-brand" aria-label="Ondes Digitales — Accueil"><img src="assets/logo-ondes-digitales-horizontal.webp" alt="Ondes Digitales" width="716" height="120"></a>
     <span class="od-pay-secure"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Paiement sécurisé</span>
   </div>
 </header>
@@ -134,7 +134,7 @@ $kindLabel = $payment ? (OD_PAYMENT_KINDS[$payment['kind']] ?? 'Paiement') : '';
     <?php if ($error): ?><p class="od-pay-error" role="alert"><?= od_e($error) ?></p><?php endif; ?>
     <dl class="od-pay-lines">
       <div><dt>Client</dt><dd><?= od_e($payment['client_name']) ?></dd></div>
-      <div><dt>Bénéficiaire</dt><dd>Onde Digital — Gaetan Legar EI</dd></div>
+      <div><dt>Bénéficiaire</dt><dd>Ondes Digitales — Gaetan Legar EI</dd></div>
       <div><dt>Objet</dt><dd><?= od_e(od_payment_title($payment)) ?></dd></div>
       <div class="od-pay-total"><dt>Montant à régler</dt><dd><?= od_e($amount) ?></dd></div>
     </dl>
@@ -156,7 +156,7 @@ $kindLabel = $payment ? (OD_PAYMENT_KINDS[$payment['kind']] ?? 'Paiement') : '';
 <?php endif; ?>
 </main>
 <footer class="od-pay-footer">
-  <div class="od-pay-wrap">© <?= date('Y') ?> Onde Digital — Gaetan Legar EI · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="politique-confidentialite.html">Confidentialité</a></div>
+  <div class="od-pay-wrap">© <?= date('Y') ?> Ondes Digitales — Gaetan Legar EI · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="politique-confidentialite.html">Confidentialité</a></div>
 </footer>
 </body>
 </html>

@@ -47,7 +47,7 @@ function od_mail(string $to, string $subject, string $text, ?string $replyTo = n
         }
         $mail->CharSet = PHPMailer::CHARSET_UTF8;
         $mail->Encoding = PHPMailer::ENCODING_QUOTED_PRINTABLE;
-        $mail->setFrom(od_mail_from(), od_setting('mail_from_name', 'Onde Digital'));
+        $mail->setFrom(od_mail_from(), od_setting('mail_from_name', 'Ondes Digitales'));
         $mail->addAddress($to);
         if ($replyTo && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) $mail->addReplyTo($replyTo, $replyName);
         $mail->isHTML(false);
@@ -61,5 +61,5 @@ function od_mail(string $to, string $subject, string $text, ?string $replyTo = n
 }
 
 function od_signature(): string {
-    return "\n--\nGaetan Legar — Onde Digital\n" . od_mail_from() . "\n" . od_site_url() . "/";
+    return "\n--\nGaetan Legar — Ondes Digitales\n" . od_mail_from() . "\n" . od_site_url() . "/";
 }

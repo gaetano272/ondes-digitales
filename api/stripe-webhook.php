@@ -31,6 +31,6 @@ try {
     }
     od_json(200, ['received' => true]);
 } catch (Throwable $e) {
-    error_log('Onde Digital webhook: ' . get_class($e) . ' ' . $e->getMessage());
+    error_log('Ondes Digitales webhook: ' . get_class($e) . ' ' . $e->getMessage());
     od_json(500, ['received' => false]);
 }

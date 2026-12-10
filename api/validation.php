@@ -26,7 +26,7 @@ function validate_request(mixed $data): array {
 
 function request_body(array $data): string {
     $labels = ['name'=>'Nom / entreprise','email'=>'Email','phone'=>'Téléphone','website'=>'Site actuel','service'=>'Besoin','budget'=>'Budget','stage'=>'État du projet','timeline'=>'Délai souhaité','origin'=>'Origine'];
-    $lines = ['Demande depuis Onde Digital', ''];
+    $lines = ['Demande depuis Ondes Digitales', ''];
     foreach ($labels as $key => $label) $lines[] = $label . ' : ' . trim($data[$key] ?? 'Non précisé');
     $plans = ['essential'=>'Essentielle — 69 €/mois','serenity'=>'Sérénité — 149 €/mois','complete'=>'Complète — 249 €/mois'];
     if (isset($plans[$data['maintenance'] ?? ''])) $lines[] = 'Formule souhaitée : ' . $plans[$data['maintenance']];

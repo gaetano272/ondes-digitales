@@ -5,4 +5,4 @@ Chemins d'images référencés dans les pages refaites : 30
 Chemins encore absents : 1
 
 Chemins encore absents :
-- assets/logo-onde-digital-empile.png
+- assets/logo-ondes-digitales-empile.png

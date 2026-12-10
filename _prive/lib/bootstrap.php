@@ -177,7 +177,7 @@ function od_event(string $type, string $message, ?string $ref = null): void {
     try {
         od_q('INSERT INTO od_events (created_at, type, message, ref) VALUES (?, ?, ?, ?)', [od_now(), substr($type, 0, 40), mb_substr($message, 0, 500), $ref === null ? null : substr($ref, 0, 60)]);
     } catch (Throwable $e) {
-        error_log('Onde Digital event: ' . $type . ' ' . $message);
+        error_log('Ondes Digitales event: ' . $type . ' ' . $message);
     }
 }
 
