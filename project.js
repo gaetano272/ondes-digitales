@@ -43,8 +43,8 @@
     const round10 = n => Math.round(n/10)*10;
     const low=round10(Math.max(minimum,calculated*.88));
     const high=round10(Math.max(low+200,calculated*1.22));
-    // Exactly 40% of the upper estimate, not rounded to another ten euros.
-    return {ready:true,low,high,deposit:high*.4,monthly};
+    // Exactly 50% of the upper estimate, not rounded to another ten euros.
+    return {ready:true,low,high,deposit:high*.5,monthly};
   }
   function normalizeOrder(data) {
     if(!record(data) || !clean(data.project)) return null;
@@ -70,7 +70,7 @@
   function write(key,data) {try {sessionStorage.setItem(key,JSON.stringify({expires:Date.now()+86400000,data}));return true;}catch{return false;}}
   function remove(key) {try{sessionStorage.removeItem(key);localStorage.removeItem(key);}catch{}}
   function summary(data) {
-    return [originText(data.origin),`Projet : ${data.project}`,`Conception : ${data.design || 'À définir'}`,`Technologie : ${data.cms || 'À définir'}`,`${data.scopeLabel || 'Pages'} : ${data.pages || 'À définir'}`,`Options : ${data.features?.join(', ') || 'Socle uniquement'}`,`Maintenance : ${data.maintenance || 'À définir'}${data.monthly?' — '+euro(data.monthly)+'/mois':''}`,`Estimation indicative, hors services tiers : ${data.range || 'Sur étude'}`,`Acompte indicatif (40 % de la borne haute) : ${data.deposit || 'À définir'}`,`Secteur : ${data.sector || 'Non précisé'}`,`Zone / marché : ${data.location || 'Non précisé'}`].filter(Boolean).join('\n');
+    return [originText(data.origin),`Projet : ${data.project}`,`Conception : ${data.design || 'À définir'}`,`Technologie : ${data.cms || 'À définir'}`,`${data.scopeLabel || 'Pages'} : ${data.pages || 'À définir'}`,`Options : ${data.features?.join(', ') || 'Socle uniquement'}`,`Maintenance : ${data.maintenance || 'À définir'}${data.monthly?' — '+euro(data.monthly)+'/mois':''}`,`Estimation indicative, hors services tiers : ${data.range || 'Sur étude'}`,`Acompte indicatif (50 % de la borne haute) : ${data.deposit || 'À définir'}`,`Secteur : ${data.sector || 'Non précisé'}`,`Zone / marché : ${data.location || 'Non précisé'}`].filter(Boolean).join('\n');
   }
   const api={euro,clean,record,plans,origin,originText,estimate,normalizeOrder,read,write,remove,summary};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.OndeProject=api;

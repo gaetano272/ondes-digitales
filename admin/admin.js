@@ -27,12 +27,12 @@
   // Statut d'une demande : enregistrement dès le choix.
   document.querySelectorAll('[data-autosubmit]').forEach(select => select.addEventListener('change', () => select.form.requestSubmit()));
 
-  // Acompte de 40 % calculé depuis le montant du devis.
+  // Acompte (ou solde) de 50 % calculé depuis le montant du devis.
   document.querySelectorAll('[data-deposit]').forEach(button => button.addEventListener('click', () => {
     const form = button.closest('form');
     const quote = parseFloat((form.querySelector('[data-quote]').value || '').replace(/[\s  €]/g, '').replace(',', '.'));
     if (!Number.isFinite(quote) || quote <= 0) { form.querySelector('[data-quote]').focus(); return; }
-    const deposit = Math.round(quote * 40) / 100;
+    const deposit = Math.round(quote * 50) / 100;
     form.querySelector('[data-amount]').value = deposit.toFixed(2).replace('.', ',').replace(',00', '');
     const label = form.querySelector('[name="label"]');
     if (label && label.value && !/devis de/i.test(label.value)) label.value = `${label.value} (devis de ${quote.toLocaleString('fr-FR')} €)`;

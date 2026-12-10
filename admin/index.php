@@ -22,7 +22,7 @@ function a_start(string $title, string $active = '', bool $nav = true): void {
         try { $newCount = (int)od_q("SELECT COUNT(*) FROM od_requests WHERE status = 'nouvelle'")->fetchColumn(); } catch (Throwable $e) {}
     }
     echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">';
-    echo '<title>' . od_e($title) . ' · Admin Onde Digital</title><link rel="stylesheet" href="admin.css?v=1"><link rel="icon" href="../assets/favicon-32.png"><script src="admin.js?v=1" defer></script></head><body class="' . ($nav ? 'a-app' : 'a-auth') . '">';
+    echo '<title>' . od_e($title) . ' · Admin Onde Digital</title><link rel="stylesheet" href="admin.css?v=1"><link rel="icon" href="../assets/favicon-32.png"><script src="admin.js?v=2" defer></script></head><body class="' . ($nav ? 'a-app' : 'a-auth') . '">';
     if ($nav) {
         echo '<header class="a-top"><a class="a-brand" href="./"><img src="../assets/logo-onde-digital-horizontal-blanc.webp" alt="Onde Digital" width="600" height="120"><span>Admin</span></a>';
         echo '<button class="a-menu" type="button" aria-expanded="false" aria-controls="a-nav">Menu</button>';
@@ -375,8 +375,8 @@ function a_payment_form(?array $request): void {
     echo '<label>Type<select name="kind"><option value="acompte">Acompte</option><option value="solde">Solde</option><option value="autre">Autre paiement</option></select></label>';
     echo '<label class="a-span2">Objet (visible par le client) *<input name="label" required maxlength="200" value="' . od_e($service ? $service : '') . '" placeholder="Création de site vitrine"></label>';
     echo '<label>Montant total du devis (aide au calcul)<input inputmode="decimal" data-quote placeholder="ex. 1 290"></label>';
-    echo '<label>Montant à payer (€) *<input name="amount" required inputmode="decimal" data-amount placeholder="ex. 516"><small>Avec un devis, « Calculer 40 % » remplit l’acompte prévu par les CGV.</small></label>';
-    echo '<div class="a-span2 a-inline"><button type="button" class="a-btn a-btn-small a-btn-ghost" data-deposit>Calculer 40 %</button><label class="a-check"><input type="checkbox" name="send" value="1" checked> Envoyer le lien par email au client</label></div>';
+    echo '<label>Montant à payer (€) *<input name="amount" required inputmode="decimal" data-amount placeholder="ex. 645"><small>Avec un devis, « Calculer 50 % » remplit l’acompte (ou le solde) prévu par les CGV.</small></label>';
+    echo '<div class="a-span2 a-inline"><button type="button" class="a-btn a-btn-small a-btn-ghost" data-deposit>Calculer 50 %</button><label class="a-check"><input type="checkbox" name="send" value="1" checked> Envoyer le lien par email au client</label></div>';
     echo '<div class="a-span2"><button class="a-btn a-btn-primary" type="submit">Créer le lien de paiement</button></div></form>';
 }
 
