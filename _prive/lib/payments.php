@@ -21,6 +21,18 @@ function od_stripe_test_mode(): bool {
     return str_contains(od_stripe_key(), '_test_');
 }
 
+function od_stripe_mode(?string $key = null): string {
+    return str_contains($key ?? od_stripe_key(), '_live_') ? 'live' : 'test';
+}
+
+// Une adresse de confirmation Stripe appartient à un mode (test ou réel) :
+// celle créée avec la clé de test ne reçoit pas les vrais paiements.
+function od_stripe_webhook_ok(): bool {
+    if (od_secret('stripe_webhook') === '') return false;
+    $mode = od_setting('stripe_webhook_mode');
+    return $mode === '' || $mode === od_stripe_mode();
+}
+
 function od_stripe_request(string $method, string $path, array $params = [], ?string $idempotency = null): array {
     $key = od_stripe_key();
     if ($key === '') throw new RuntimeException('Clé Stripe absente.');
@@ -203,14 +215,29 @@ function od_stripe_handle_event(array $event): void {
 }
 
 function od_stripe_create_webhook(): string {
+    $url = od_site_url() . '/api/stripe-webhook.php';
     $endpoint = od_stripe_request('POST', '/v1/webhook_endpoints', [
-        'url' => od_site_url() . '/api/stripe-webhook.php',
+        'url' => $url,
         'enabled_events' => OD_STRIPE_EVENTS,
         'description' => 'Onde Digital — paiements du site',
         'api_version' => OD_STRIPE_VERSION,
     ]);
     if (empty($endpoint['secret'])) throw new RuntimeException('Stripe n\'a pas renvoyé de secret de webhook.');
+    $id = (string)($endpoint['id'] ?? '');
     od_set_secret('stripe_webhook', (string)$endpoint['secret']);
-    od_set_setting('stripe_webhook_id', (string)($endpoint['id'] ?? ''));
-    return (string)($endpoint['id'] ?? '');
+    od_set_setting('stripe_webhook_id', $id);
+    od_set_setting('stripe_webhook_mode', od_stripe_mode());
+    // Les anciennes adresses du site dans ce mode signeraient avec un autre secret : on les retire.
+    try {
+        $list = od_stripe_request('GET', '/v1/webhook_endpoints', ['limit' => 100]);
+        foreach ($list['data'] ?? [] as $old) {
+            $oldId = (string)($old['id'] ?? '');
+            if ($oldId !== '' && $oldId !== $id && ($old['url'] ?? '') === $url) {
+                od_stripe_request('DELETE', '/v1/webhook_endpoints/' . rawurlencode($oldId));
+            }
+        }
+    } catch (Throwable $e) {
+        od_event('stripe', 'Ancienne confirmation automatique non supprimée : ' . mb_substr($e->getMessage(), 0, 200));
+    }
+    return $id;
 }

@@ -401,7 +401,7 @@ default:
     $checks = [
         ['Emails : serveur d’envoi (SMTP) configuré', od_smtp_configured(), '?p=reglages#emails'],
         ['Paiement : clé Stripe enregistrée', od_stripe_ready(), '?p=reglages#stripe'],
-        ['Paiement : confirmation automatique Stripe (webhook)', od_secret('stripe_webhook') !== '', '?p=reglages#stripe'],
+        ['Paiement : confirmation automatique Stripe (webhook)', od_stripe_webhook_ok(), '?p=reglages#stripe'],
         ['Page Modèles à jour', od_models_page_up_to_date(), '?p=modeles'],
         ['Délai de réponse annoncé aux clients', od_setting('reponse_delai') !== '', '?p=reglages#parcours'],
     ];
@@ -776,8 +776,12 @@ case 'reglages':
                 if (!empty($_POST['stripe_clear'])) {
                     od_set_secret('stripe_secret', '');
                     od_set_secret('stripe_webhook', '');
+                    od_set_setting('stripe_webhook_id', null);
+                    od_set_setting('stripe_webhook_mode', null);
                     a_flash('success', 'Clés Stripe effacées : le paiement en ligne est désactivé.');
                 } else {
+                    $hook = trim((string)($_POST['stripe_webhook'] ?? ''));
+                    if ($hook !== '' && !preg_match('/^whsec_[A-Za-z0-9]{10,}$/', $hook)) throw new InvalidArgumentException('Le secret de webhook commence par whsec_.');
                     if ($key !== '') {
                         if (!preg_match('/^(sk|rk)_(test|live)_[A-Za-z0-9]{10,}$/', $key)) throw new InvalidArgumentException('La clé doit commencer par sk_live_ (ou sk_test_ pour essayer).');
                         $previous = od_stripe_key();
@@ -788,12 +792,25 @@ case 'reglages':
                             od_set_secret('stripe_secret', $previous);
                             throw new InvalidArgumentException('Clé refusée par Stripe, rien n’a été changé. ' . mb_substr($e->getMessage(), 0, 200));
                         }
-                        a_flash('success', 'Clé Stripe enregistrée et vérifiée (' . (od_stripe_test_mode() ? 'mode test' : 'mode réel') . ').');
+                        $modeLabel = od_stripe_test_mode() ? 'mode test' : 'mode réel';
+                        if ($hook === '' && !od_stripe_webhook_ok()) {
+                            // Première clé, ou passage test ↔ réel : la confirmation automatique est (re)créée dans le bon mode.
+                            try {
+                                od_stripe_create_webhook();
+                                a_flash('success', 'Clé Stripe enregistrée et vérifiée (' . $modeLabel . '). Confirmation automatique des paiements activée.');
+                            } catch (Throwable $e) {
+                                od_set_secret('stripe_webhook', '');
+                                od_set_setting('stripe_webhook_mode', null);
+                                a_flash('error', 'Clé Stripe enregistrée (' . $modeLabel . '), mais la confirmation automatique n’a pas pu être activée : cliquez sur « Activer la confirmation automatique ». ' . mb_substr($e->getMessage(), 0, 200));
+                            }
+                        } else {
+                            a_flash('success', 'Clé Stripe enregistrée et vérifiée (' . $modeLabel . ').');
+                        }
                     }
-                    $hook = trim((string)($_POST['stripe_webhook'] ?? ''));
                     if ($hook !== '') {
-                        if (!preg_match('/^whsec_[A-Za-z0-9]{10,}$/', $hook)) throw new InvalidArgumentException('Le secret de webhook commence par whsec_.');
                         od_set_secret('stripe_webhook', $hook);
+                        od_set_setting('stripe_webhook_id', null);
+                        od_set_setting('stripe_webhook_mode', od_stripe_ready() ? od_stripe_mode() : null);
                         a_flash('success', 'Secret de webhook enregistré.');
                     }
                 }
@@ -828,15 +845,15 @@ case 'reglages':
     echo '<form method="post" class="a-inline">' . a_csrf() . '<input type="hidden" name="section" value="email-test"><button class="a-btn">Envoyer un email de test</button><span class="a-muted">' . (od_smtp_configured() ? 'Envoi par SMTP' : 'Envoi par la messagerie de l’hébergement (SMTP non configuré)') . '</span></form></section>';
 
     echo '<section class="a-card" id="stripe"><h2>Paiement en ligne (Stripe → Qonto)</h2>';
-    echo '<ol class="a-steps"><li>Créez votre compte sur <strong>stripe.com</strong> et ajoutez votre IBAN Qonto comme compte de versement.</li><li>Dans Stripe : <em>Développeurs → Clés API</em>, copiez la <strong>clé secrète</strong> (sk_live_…) et collez-la ci-dessous. Pour essayer sans argent réel, utilisez d’abord la clé de test (sk_test_…).</li><li>Cliquez sur « Activer la confirmation automatique ».</li></ol>';
+    echo '<ol class="a-steps"><li>Créez votre compte sur <strong>stripe.com</strong> et ajoutez votre IBAN Qonto comme compte de versement.</li><li>Dans Stripe : <em>Développeurs → Clés API</em>, copiez la <strong>clé secrète</strong> (sk_live_…) et collez-la ci-dessous. Pour essayer sans argent réel, utilisez d’abord la clé de test (sk_test_…).</li><li>Cliquez sur « Enregistrer » : la clé est vérifiée et la confirmation automatique des paiements s’active toute seule (elle se refait quand vous passez de la clé de test à la vraie clé).</li></ol>';
     echo '<p>État : ' . (od_stripe_ready() ? '<span class="a-badge a-badge-paye">Clé enregistrée — ' . (od_stripe_test_mode() ? 'mode test' : 'mode réel') . '</span> <code>' . od_e(substr($stripeKey, 0, 8) . '…' . substr($stripeKey, -4)) . '</code>' : '<span class="a-badge a-badge-en_attente">Non configuré</span>');
-    echo ' · Confirmation automatique : ' . (od_secret('stripe_webhook') !== '' ? '<span class="a-badge a-badge-paye">active</span>' : '<span class="a-badge a-badge-en_attente">inactive</span>') . '</p>';
+    echo ' · Confirmation automatique : ' . (od_stripe_webhook_ok() ? '<span class="a-badge a-badge-paye">active</span>' : (od_secret('stripe_webhook') !== '' ? '<span class="a-badge a-badge-en_attente">à recréer pour le ' . (od_stripe_test_mode() ? 'mode test' : 'mode réel') . '</span>' : '<span class="a-badge a-badge-en_attente">inactive</span>')) . '</p>';
     echo '<form method="post" class="a-form a-form-grid">' . a_csrf() . '<input type="hidden" name="section" value="stripe">';
     echo '<label class="a-span2">Clé secrète Stripe<input type="password" name="stripe_secret" autocomplete="off" placeholder="' . (od_stripe_ready() ? 'Enregistrée — laisser vide pour garder' : 'sk_live_…') . '"></label>';
     echo '<details class="a-span2"><summary>Saisir le secret de webhook à la main (option avancée)</summary><label>Secret de signature<input type="password" name="stripe_webhook" autocomplete="off" placeholder="whsec_…"></label><p class="a-muted">Adresse à déclarer dans Stripe : <code>' . od_e(od_site_url() . '/api/stripe-webhook.php') . '</code> — événements : ' . od_e(implode(', ', OD_STRIPE_EVENTS)) . '.</p></details>';
     if (od_stripe_ready()) echo '<label class="a-check a-span2"><input type="checkbox" name="stripe_clear" value="1"> Effacer les clés Stripe (désactive le paiement en ligne)</label>';
     echo '<div class="a-span2"><button class="a-btn a-btn-primary">Enregistrer</button></div></form>';
-    if (od_stripe_ready()) echo '<form method="post">' . a_csrf() . '<input type="hidden" name="section" value="stripe-webhook"><button class="a-btn">' . (od_secret('stripe_webhook') !== '' ? 'Recréer la confirmation automatique' : 'Activer la confirmation automatique') . '</button></form>';
+    if (od_stripe_ready()) echo '<form method="post">' . a_csrf() . '<input type="hidden" name="section" value="stripe-webhook"><button class="a-btn">' . (od_stripe_webhook_ok() ? 'Recréer la confirmation automatique' : 'Activer la confirmation automatique') . '</button></form>';
     echo '</section>';
 
     echo '<section class="a-card" id="parcours"><h2>Parcours client</h2><form method="post" class="a-form">' . a_csrf() . '<input type="hidden" name="section" value="parcours">';
