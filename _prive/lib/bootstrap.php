@@ -7,7 +7,7 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 date_default_timezone_set('Europe/Paris');
 
-const OD_SCHEMA_VERSION = 1;
+const OD_SCHEMA_VERSION = 2;
 define('OD_PRIVATE', dirname(__DIR__));
 define('OD_ROOT', dirname(OD_PRIVATE));
 

@@ -22,7 +22,7 @@ function a_start(string $title, string $active = '', bool $nav = true): void {
         try { $newCount = (int)od_q("SELECT COUNT(*) FROM od_requests WHERE status = 'nouvelle'")->fetchColumn(); } catch (Throwable $e) {}
     }
     echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">';
-    echo '<title>' . od_e($title) . ' · Admin Ondes Digitales</title><link rel="stylesheet" href="admin.css?v=1"><link rel="icon" href="../assets/favicon-32.png"><script src="admin.js?v=2" defer></script></head><body class="' . ($nav ? 'a-app' : 'a-auth') . '">';
+    echo '<title>' . od_e($title) . ' · Admin Ondes Digitales</title><link rel="stylesheet" href="admin.css?v=2"><link rel="icon" href="../assets/favicon-32.png"><script src="admin.js?v=2" defer></script></head><body class="' . ($nav ? 'a-app' : 'a-auth') . '">';
     if ($nav) {
         echo '<header class="a-top"><a class="a-brand" href="./"><img src="../assets/logo-ondes-digitales-horizontal-blanc.webp" alt="Ondes Digitales" width="716" height="120"><span>Admin</span></a>';
         echo '<button class="a-menu" type="button" aria-expanded="false" aria-controls="a-nav">Menu</button>';
@@ -216,7 +216,7 @@ if (!$hasAdmin) {
             $password = (string)($_POST['password'] ?? '');
             $error = !filter_var($email, FILTER_VALIDATE_EMAIL) ? 'Adresse email invalide.' : (a_password_ok($password, (string)($_POST['password2'] ?? '')) ?? '');
             if ($error === '') {
-                od_q('INSERT INTO od_admins (email, password_hash, created_at) VALUES (?, ?, ?)', [$email, password_hash($password, PASSWORD_DEFAULT), od_now()]);
+                od_q('INSERT INTO od_admins (email, password_hash, created_at, must_change_password) VALUES (?, ?, ?, ?)', [$email, password_hash($password, PASSWORD_DEFAULT), od_now(), empty($_POST['temporary']) ? 0 : 1]);
                 $account = od_q('SELECT * FROM od_admins WHERE email = ?', [$email])->fetch();
                 $imported = od_models_import_page();
                 if ($imported) od_models_publish();
@@ -238,6 +238,7 @@ if (!$hasAdmin) {
     echo '<label>Votre email<input type="email" name="email" required value="' . od_e(a_post('email') ?: 'contact@ondesdigitales.com') . '" autocomplete="username"></label>';
     echo '<label>Mot de passe (12 caractères minimum)<input type="password" name="password" required minlength="12" autocomplete="new-password"></label>';
     echo '<label>Confirmer le mot de passe<input type="password" name="password2" required minlength="12" autocomplete="new-password"></label>';
+    echo '<label class="a-check"><input type="checkbox" name="temporary" value="1"> Mot de passe provisoire : en choisir un nouveau à la première connexion</label>';
     echo '<button class="a-btn a-btn-primary" type="submit">Créer mon accès</button></form></section>';
     a_end();
 }
@@ -274,7 +275,7 @@ if (!$admin) {
             $password = (string)($_POST['password'] ?? '');
             $error = a_password_ok($password, (string)($_POST['password2'] ?? '')) ?? '';
             if ($error === '') {
-                od_q('UPDATE od_admins SET password_hash = ?, reset_hash = NULL, reset_expires = NULL WHERE id = ?', [password_hash($password, PASSWORD_DEFAULT), $account['id']]);
+                od_q('UPDATE od_admins SET password_hash = ?, reset_hash = NULL, reset_expires = NULL, must_change_password = 0 WHERE id = ?', [password_hash($password, PASSWORD_DEFAULT), $account['id']]);
                 od_rate_reset('login|' . $account['email']);
                 od_event('admin', 'Mot de passe réinitialisé');
                 a_flash('success', 'Mot de passe modifié : vous pouvez vous connecter.');
@@ -331,6 +332,34 @@ if ($page === 'deconnexion' && $method === 'POST') {
     session_destroy();
     header('Location: ./', true, 303);
     exit;
+}
+
+// Mot de passe provisoire : rien d'autre n'est accessible avant d'en choisir un nouveau.
+if (!empty($admin['must_change_password'])) {
+    $error = '';
+    if ($method === 'POST' && $page === 'nouveau-mot-de-passe') {
+        $password = (string)($_POST['password'] ?? '');
+        $error = a_password_ok($password, (string)($_POST['password2'] ?? '')) ?? '';
+        if ($error === '' && password_verify($password, $admin['password_hash'])) $error = 'Choisissez un mot de passe différent du mot de passe provisoire.';
+        if ($error === '') {
+            od_q('UPDATE od_admins SET password_hash = ?, must_change_password = 0 WHERE id = ?', [password_hash($password, PASSWORD_DEFAULT), $admin['id']]);
+            session_regenerate_id(true);
+            od_event('admin', 'Mot de passe provisoire remplacé');
+            a_flash('success', 'Mot de passe enregistré : c’est désormais le vôtre.');
+            a_go('');
+        }
+    }
+    a_start('Choisir votre mot de passe', '', false);
+    echo '<section class="a-card a-auth-card"><img class="a-auth-logo" src="../assets/logo-ondes-digitales-horizontal.webp" alt="Ondes Digitales" width="716" height="120"><h1>Choisissez votre mot de passe</h1>';
+    echo '<p>Vous êtes connecté avec un mot de passe provisoire. Choisissez maintenant le vôtre : il remplacera le provisoire, qui ne fonctionnera plus.</p>';
+    if ($error) echo '<p class="a-flash a-flash-error" role="alert">' . od_e($error) . '</p>';
+    echo '<form method="post" action="?p=nouveau-mot-de-passe" class="a-form">' . a_csrf();
+    echo '<input type="email" name="email" value="' . od_e($admin['email']) . '" autocomplete="username" hidden>';
+    echo '<label>Nouveau mot de passe (12 caractères minimum)<input type="password" name="password" required minlength="12" autocomplete="new-password"></label>';
+    echo '<label>Confirmer le nouveau mot de passe<input type="password" name="password2" required minlength="12" autocomplete="new-password"></label>';
+    echo '<button class="a-btn a-btn-primary" type="submit">Enregistrer mon mot de passe</button></form>';
+    echo '<form method="post" action="?p=deconnexion">' . a_csrf() . '<button class="a-btn" type="submit">Se déconnecter</button></form></section>';
+    a_end();
 }
 
 function a_request_payments(int $requestId): array {
@@ -877,7 +906,7 @@ case 'compte':
             } else {
                 od_q('UPDATE od_admins SET email = ? WHERE id = ?', [$email, $admin['id']]);
                 if ($password !== '') {
-                    od_q('UPDATE od_admins SET password_hash = ? WHERE id = ?', [password_hash($password, PASSWORD_DEFAULT), $admin['id']]);
+                    od_q('UPDATE od_admins SET password_hash = ?, must_change_password = 0 WHERE id = ?', [password_hash($password, PASSWORD_DEFAULT), $admin['id']]);
                     session_regenerate_id(true);
                 }
                 od_event('admin', 'Compte administrateur modifié');

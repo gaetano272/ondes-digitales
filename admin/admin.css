@@ -28,6 +28,7 @@ small{color:var(--muted)}
 .a-main{width:min(100% - 28px,1120px);margin:24px auto 80px}
 .a-auth .a-main{width:min(100% - 28px,460px);margin-top:8vh}
 .a-auth-card{padding:32px}
+.a-auth-card form+form{margin-top:12px}
 .a-auth-logo{display:block;height:40px;width:auto;margin-bottom:12px}
 
 /* Blocs */

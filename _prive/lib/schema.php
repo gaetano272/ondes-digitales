@@ -24,7 +24,8 @@ function od_migrate(PDO $pdo): void {
             created_at DATETIME NOT NULL,
             last_login_at DATETIME NULL,
             reset_hash CHAR(64) NULL,
-            reset_expires INT UNSIGNED NULL
+            reset_expires INT UNSIGNED NULL,
+            must_change_password TINYINT(1) NOT NULL DEFAULT 0
         ) $options",
         "CREATE TABLE IF NOT EXISTS od_rate (
             k CHAR(64) NOT NULL PRIMARY KEY,
@@ -116,6 +117,10 @@ function od_migrate(PDO $pdo): void {
         ) $options",
     ];
     foreach ($tables as $sql) $pdo->exec($sql);
+    // Version 2 : mot de passe provisoire à remplacer à la première connexion.
+    if (!$pdo->query("SHOW COLUMNS FROM od_admins LIKE 'must_change_password'")->fetch()) {
+        $pdo->exec('ALTER TABLE od_admins ADD COLUMN must_change_password TINYINT(1) NOT NULL DEFAULT 0');
+    }
     $stmt = $pdo->prepare("INSERT INTO od_settings (name, value, updated_at) VALUES ('schema_version', ?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value), updated_at = VALUES(updated_at)");
     $stmt->execute([(string)OD_SCHEMA_VERSION, date('Y-m-d H:i:s')]);
 }
