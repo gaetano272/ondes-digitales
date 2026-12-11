@@ -22,7 +22,7 @@ function a_start(string $title, string $active = '', bool $nav = true): void {
         try { $newCount = (int)od_q("SELECT COUNT(*) FROM od_requests WHERE status = 'nouvelle'")->fetchColumn(); } catch (Throwable $e) {}
     }
     echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">';
-    echo '<title>' . od_e($title) . ' · Admin Ondes Digitales</title><link rel="stylesheet" href="admin.css?v=2"><link rel="icon" href="../assets/favicon-32.png"><script src="admin.js?v=2" defer></script></head><body class="' . ($nav ? 'a-app' : 'a-auth') . '">';
+    echo '<title>' . od_e($title) . ' · Admin Ondes Digitales</title><link rel="stylesheet" href="admin.css?v=3"><link rel="icon" href="../assets/favicon-32.png"><script src="admin.js?v=2" defer></script></head><body class="' . ($nav ? 'a-app' : 'a-auth') . '">';
     if ($nav) {
         echo '<header class="a-top"><a class="a-brand" href="./"><img src="../assets/logo-ondes-digitales-horizontal-blanc.webp" alt="Ondes Digitales" width="716" height="120"><span>Admin</span></a>';
         echo '<button class="a-menu" type="button" aria-expanded="false" aria-controls="a-nav">Menu</button>';
@@ -376,7 +376,7 @@ function a_payments_table(array $payments, bool $showClient = true): void {
         if ($showClient) echo '<td data-label="Client">' . od_e($p['client_name']) . '<br><small>' . od_e($p['client_email']) . '</small></td>';
         echo '<td data-label="Objet">' . od_e(OD_PAYMENT_KINDS[$p['kind']] ?? '') . ' — ' . od_e($p['label']) . ($p['request_ref'] ? '<br><a href="?p=demande&id=' . (int)$p['request_id'] . '"><small>' . od_e($p['request_ref']) . '</small></a>' : '') . '</td>';
         echo '<td data-label="Montant"><strong>' . od_e(od_money((int)$p['amount_cents'])) . '</strong></td>';
-        echo '<td data-label="Statut">' . a_badge($p['status'], OD_PAYMENT_STATUSES) . ($p['paid_at'] ? '<br><small>' . od_e(od_date($p['paid_at'])) . '</small>' : '') . '</td><td data-label="Actions" class="a-actions">';
+        echo '<td data-label="Statut">' . a_badge($p['status'], OD_PAYMENT_STATUSES) . ($p['livemode'] !== null && (int)$p['livemode'] === 0 ? ' <span class="a-badge a-badge-test" title="Payé avec la clé de test Stripe : aucun argent réel">Test</span>' : '') . ($p['paid_at'] ? '<br><small>' . od_e(od_date($p['paid_at'])) . '</small>' : '') . '</td><td data-label="Actions" class="a-actions">';
         if ($p['status'] === 'en_attente') {
             echo '<div class="a-copy"><input readonly value="' . od_e($url) . '" aria-label="Lien de paiement"><button type="button" class="a-btn a-btn-small" data-copy>Copier</button></div>';
             echo '<form method="post" action="?p=paiement-action">' . a_csrf() . $from . '<input type="hidden" name="id" value="' . (int)$p['id'] . '"><button class="a-btn a-btn-small" name="action" value="envoyer">Envoyer par email</button> <button class="a-btn a-btn-small a-btn-ghost" name="action" value="annuler" data-confirm="Désactiver ce lien de paiement ?">Désactiver</button></form>';
@@ -417,7 +417,7 @@ default:
     $stats = [
         'nouvelles' => (int)od_q("SELECT COUNT(*) FROM od_requests WHERE status = 'nouvelle'")->fetchColumn(),
         'mois' => (int)od_q('SELECT COUNT(*) FROM od_requests WHERE created_at >= ?', [$month])->fetchColumn(),
-        'encaisse' => (int)od_q("SELECT COALESCE(SUM(amount_cents), 0) FROM od_payments WHERE status = 'paye' AND paid_at >= ?", [$month])->fetchColumn(),
+        'encaisse' => (int)od_q("SELECT COALESCE(SUM(amount_cents), 0) FROM od_payments WHERE status = 'paye' AND COALESCE(livemode, 1) = 1 AND paid_at >= ?", [$month])->fetchColumn(),
         'attente' => (int)od_q("SELECT COALESCE(SUM(amount_cents), 0) FROM od_payments WHERE status IN ('en_attente', 'en_cours')")->fetchColumn(),
     ];
     a_start('Tableau de bord', 'tableau');
@@ -585,9 +585,11 @@ case 'paiement-action':
 
 case 'paiements':
     $rows = od_q('SELECT p.*, r.ref AS request_ref FROM od_payments p LEFT JOIN od_requests r ON r.id = p.request_id ORDER BY p.id DESC LIMIT 300')->fetchAll();
-    $total = (int)od_q("SELECT COALESCE(SUM(amount_cents), 0) FROM od_payments WHERE status = 'paye'")->fetchColumn();
+    // Les paiements faits avec la clé de test Stripe ne sont pas de l'argent réel : hors total.
+    $total = (int)od_q("SELECT COALESCE(SUM(amount_cents), 0) FROM od_payments WHERE status = 'paye' AND COALESCE(livemode, 1) = 1")->fetchColumn();
+    $tests = (int)od_q("SELECT COUNT(*) FROM od_payments WHERE status IN ('paye', 'rembourse') AND livemode = 0")->fetchColumn();
     a_start('Paiements', 'paiements');
-    echo '<h1>Paiements</h1><p class="a-muted">Total encaissé via le site : <strong>' . od_e(od_money($total)) . '</strong>. Les fonds sont versés par Stripe sur votre compte bancaire (Qonto) selon votre calendrier de versement.</p>';
+    echo '<h1>Paiements</h1><p class="a-muted">Total encaissé via le site : <strong>' . od_e(od_money($total)) . '</strong>' . ($tests ? ' (paiements de test exclus)' : '') . '. Les fonds sont versés par Stripe sur votre compte bancaire (Qonto) selon votre calendrier de versement.</p>';
     if (!od_stripe_ready()) echo '<p class="a-flash a-flash-info">Paiement en ligne pas encore activé : enregistrez votre clé Stripe dans <a href="?p=reglages#stripe">Réglages</a>.</p>';
     echo '<section class="a-card"><h2>Tous les liens</h2>';
     a_payments_table($rows);

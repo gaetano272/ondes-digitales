@@ -118,6 +118,7 @@ details summary{cursor:pointer;color:var(--navy2);font-weight:600}
 .a-badge-acompte,.a-badge-paye,.a-badge-publie,.a-badge-livree{background:#eef8f2;color:var(--ok)}
 .a-badge-sans_suite,.a-badge-annule,.a-badge-brouillon,.a-badge-rembourse{background:#f1f2f5;color:#6b7280}
 .a-badge-devis,.a-badge-en_cours{background:#f3edff;color:#5b21b6}
+.a-badge-test{background:#fff4e5;color:#9a4d00;border:1px solid #f5d3a3}
 
 /* Modèles */
 .a-models{list-style:none;margin:0;padding:0}
