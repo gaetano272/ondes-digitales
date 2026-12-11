@@ -1,4 +1,4 @@
-# Site Onde Digital — version de décembre 2026
+# Site Ondes Digitales — version de décembre 2026
 
 Base : votre site d'origine (clair, violet, Manrope). Textes réécrits autour de ce que vos clients et leur clientèle y gagnent.
 

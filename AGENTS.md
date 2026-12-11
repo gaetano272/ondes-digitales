@@ -13,7 +13,7 @@ Ne pas réécrire le site sans nécessité. Préférer des corrections minimales
 
 - Domaine public : https://ondesdigitales.com/
 - Preview de recette : https://ondesdigitales.com/preview/
-- Marque : Ondes Digitales (nom aligné sur le domaine depuis le 10 décembre 2026 ; l'ancien nom « Onde Digital » reste seulement en `alternateName` dans le JSON-LD)
+- Marque : Ondes Digitales (nom aligné sur le domaine depuis le 10 décembre 2026). Ne plus utiliser l'ancien nom « Onde Digital », ni en `alternateName` : c'est le nom commercial d'une autre entreprise (ondedigital.fr).
 - Fondateur : Gaetan Legar
 - Email officiel : contact@ondesdigitales.com (ne plus utiliser l'ancienne adresse contact@ondedigital.com)
 - Projets clients réels : HYDREAUPRO, Eva Coaching & Sport Santé et Amandine MBeauty
